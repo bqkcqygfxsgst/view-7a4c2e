@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HeartReel 早期页面规划｜高启立</title>
+  <meta name="description" content="从推荐、播放、选集到解锁，浏览 HeartReel 早期页面规划。点选分支，对照后续高保真稿。">
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./heartreel-plan.css">
+  <script defer src="./heartreel-plan.js"></script>
+  <script src="./project-viewer.js"></script>
+</head>
+<body>
+<main id="top">
+  <nav aria-label="项目导航">
+    <a href="./case-heartreel.html#docs">← 返回短剧项目</a>
+    <a href="./heartreel-prd.html">PRD 节选</a>
+    <a class="primary" href="./heartreel-map.html#p046">高保真地图 ↗</a>
+  </nav>
+  <header>
+    <h1>HeartReel <span>早期页面规划</span></h1>
+    <p>这个短剧平台最初叫 Aftercut，后更名为 HeartReel。我建议首版优先做推荐、播放、选集和解锁，暂缓社区、小说和创作中心。</p>
+    <p>下图按用户任务整理了 60 张早期画板，并选出 8 项待补功能与状态。点选节点，可对照后续的相关设计。</p>
+  </header>
+  <section class="tools" aria-label="查找页面">
+    <div role="group" aria-label="筛选规划" id="filters">
+      <button data-filter="all" aria-pressed="true">全部</button>
+      <button data-filter="focus" aria-pressed="false">首版重点</button>
+      <button data-filter="board" aria-pressed="false">已有画板</button>
+      <button data-filter="idea" aria-pressed="false"><span class="diamond"></span>待补候选</button>
+    </div>
+    <span id="count" role="status"></span>
+    <label class="search">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
+      <input type="search" id="query" placeholder="搜索模块、页面或状态" aria-label="搜索模块、页面或状态">
+    </label>
+  </section>
+  <div class="workspace">
+    <section id="tree" aria-label="早期规划思维导图">
+      <noscript>打开 JavaScript 后可浏览思维导图，也可直接查看<a href="./heartreel-map.html#p046">选集高保真稿 ↗</a>。</noscript>
+    </section>
+    <section id="details" aria-label="节点说明" aria-live="polite" aria-atomic="true" hidden>
+      <div class="label"><span id="module"></span><span id="status"></span></div>
+      <h2 id="node"></h2>
+      <p id="rule"></p>
+      <a id="later">
+        <img id="preview" width="390" height="844" alt="">
+        <span>后续相关稿<strong id="related"></strong></span>
+      </a>
+    </section>
+    <section id="empty" hidden>
+      <h2>没有找到匹配的节点</h2>
+      <button id="clear">清空搜索，查看全部</button>
+    </section>
+  </div>
+  <footer>
+    <p>早期图按画板和待补状态记录设计范围，后续高保真地图按 8 个模块整理。两版的编号各自独立。</p>
+    <a href="#top">回到顶部 ↑</a>
+  </footer>
+</main>
+</body>
+</html>

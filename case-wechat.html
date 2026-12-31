@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="讲座结束后，我用 AI 从录音里整理要点，结合现场照片起草文案，再套用参考推文的版式，在浏览器里预览和校对。">
+  <title>公众号图文生成工具｜高启立 · AI 产品作品集</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./responsive.css">
+  <link rel="stylesheet" href="./product.css">
+  <link rel="stylesheet" href="./study.css">
+  <link rel="stylesheet" href="./case-story.css">
+  <script defer src="./script.js"></script>
+  <script defer src="./study.js"></script>
+  <script src="./project-viewer.js"></script>
+</head>
+<body class="case-page study wechat">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <nav class="nav-pill" aria-label="主要导航">
+    <a href="./index.html">首页</a>
+    <a href="./index.html#work" aria-current="location">项目</a>
+    <a href="./index.html#archive">项目资料</a>
+  </nav>
+  <main id="main" class="wrap">
+    <header class="story-cover">
+      <div class="story-line"><span>PROJECT　04　/　04</span><span>独立项目　/　公众号图文生成</span></div>
+      <div class="story-caption">
+        <h1>公众号图文生成工具</h1>
+        <p class="story-tag">换一场讲座，沿用同一套版式</p>
+        <p class="story-detail">我用 AI 整理录音要点，结合现场照片起草文案，再把参考推文的版式做成模板。下次只需替换图文，就能在浏览器里预览。</p>
+        <dl class="story-stats">
+          <div><dt>1 篇</dt><dd>粤剧讲座推文经人工修改获采用</dd></div>
+        </dl>
+        <a class="story-start" href="#writing">编辑一段示例<span aria-hidden="true">↓</span></a>
+      </div>
+      <a class="story-art" href="#writing" tabindex="-1" aria-label="编辑一段示例">
+        <div class="story-paper">
+          <div class="story-manuscript" aria-hidden="true"><b>讲座要点</b><span>角色匠心</span><span>摩登探索</span><span>传承之路</span></div>
+          <div class="story-article">
+            <small>粤剧讲座回顾</small>
+            <b>一声唱腔里<br>的人物与故事</b>
+            <span>01　/　角色匠心</span>
+            <em>从一句唱词听出人物</em>
+            <p>同一句唱词，急着说完和停顿片刻再唱，人物的心境就变了。</p>
+          </div>
+        </div>
+        <i class="story-glint" aria-hidden="true"></i>
+      </a>
+    </header>
+
+    <section id="writing" class="feature writing-lab" aria-labelledby="article-title">
+      <div class="lab-copy">
+        <p class="eyeline">04 A　 /　 套用版式 · 讲座示例</p>
+        <h2 id="article-title">换一段文案，<br>保留原来的版式</h2>
+        <p>选择一个章节，试着修改标题和正文。预览会保留栏目顺序、字体和颜色。</p>
+        <div class="switches" data-article role="group" aria-label="选择示例段落">
+          <button aria-pressed="true">角色匠心</button><button>摩登探索</button><button>传承之路</button>
+        </div>
+        <label for="headline">小标题</label>
+        <input type="text" id="headline" maxlength="24" value="从一句唱词听出人物">
+        <label for="paragraph">段落内容</label>
+        <textarea id="paragraph" maxlength="160" rows="3">同一句唱词，急着说完和停顿片刻再唱，人物的心境就变了。听众可以从这一处差别，走进粤剧演员塑造角色的过程。</textarea>
+        <div class="tools"><button class="link" id="restore">恢复这段示例</button><span role="status" id="draft-tip">实时预览</span></div>
+      </div>
+      <article class="article-live" aria-label="公众号版式预览">
+        <small>粤剧讲座回顾</small>
+        <h3>一声唱腔里<br>的人物与故事</h3>
+        <div><span id="chapter">01　 /　 角色匠心</span><h4 id="laid-title">从一句唱词听出人物</h4>
+        <p id="laid-body">同一句唱词，急着说完和停顿片刻再唱，人物的心境就变了。听众可以从这一处差别，走进粤剧演员塑造角色的过程。</p></div>
+      </article>
+    </section>
+    <p class="note">这段套版示例沿用粤剧讲座样稿的栏目结构，文案为演示重写。</p>
+    <section class="spread">
+      <div><p class="eyeline">04 B　 /　 模板设计</p><h2>把排版里不变的部分<br>留下来</h2>
+        <ol class="story-flow" aria-label="图文套版流程">
+          <li><small>参考推文</small>提取版式</li>
+          <li><small>讲座素材</small>填入图文</li>
+          <li><small>浏览器</small>人工校对</li>
+        </ol>
+      </div>
+      <div class="prose">
+        <p><strong>拆解参考推文。</strong>我用占位符标出需要替换的文字和图片，保留栏目标题的样式、间距和装饰。</p>
+        <p><strong>填入文案和图片。</strong>我按章节整理好小标题、正文和配图，填入模板对应的位置，再在浏览器里预览和校对。</p>
+        <details><summary>看一段套版示意</summary>
+          <pre><code>&lt;h4&gt;{{ title }}&lt;/h4&gt;
+&lt;p&gt;{{ paragraph }}&lt;/p&gt;</code></pre>
+          <p>工具按节点组织内容。要替换这一节的文案，修改传给模板的标题和段落即可。</p>
+        </details>
+      </div>
+    </section>
+    <section class="spread">
+      <div><p class="eyeline">04 C　 /　 实际应用</p><h2>讲座初稿如何校对？</h2></div>
+      <div class="prose"><p>粤剧讲座的初稿用到了「角色匠心」「摩登探索」「传承之路」三个小节。稿件经人工修改后获采用。复盘这次使用，我会把人名、作品名和现场发言列为发布前优先核对的内容。</p></div>
+    </section>
+    <div class="case-end">
+      <a href="./index.html#work">← 全部项目</a>
+      <a href="./case-vokoo.html"><span>回到第一个项目</span>VOKOO ↗</a>
+    </div>
+  </main>
+  <footer class="site-end wrap"><a href="./index.html#home">高启立　/　作品集</a><a href="#main">回到顶部 ↑</a></footer>
+</body>
+</html>

@@ -1,22 +1,139 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
   <meta name="referrer" content="no-referrer">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; img-src data:">
-  <link rel="icon" href="data:,">
-  <title>仅限受邀访问</title>
-  <style>
-    html,body{height:100%;margin:0;background:#080b14;color:#eef2ff;font:16px/1.8 system-ui,sans-serif}
-    body{display:grid;place-items:center}
-    main{padding:2rem} h1{font-size:1.4rem;font-weight:600;margin:0} p{color:#b5bdcd;margin:.6em 0}
-    iframe{display:block;width:100%;height:100%;border:0;position:fixed;inset:0}
-  </style>
-  <script defer src="./gate.js"></script>
+  <script>
+    // Remove legacy invitation fragments without changing section links.
+    if (location.hash.indexOf('#k=') === 0) {
+      history.replaceState(history.state, '', location.pathname + location.search);
+    }
+  </script>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#030610">
+  <meta name="description" content="高启立的 AI 产品作品集。体验 VOKOO 生图引导、HeartReel 试看解锁、Android 工具改版和讲座推文生成，查看项目决策、原型与需求文档节选。">
+  <title>高启立｜AI 产品作品集</title>
+  <link rel="icon" href="./assets/stage/star.svg">
+  <link rel="preload" as="image" href="./assets/stage/qili.webp">
+  <link rel="preload" as="image" href="./assets/stage/charms.webp">
+  <link rel="stylesheet" href="./studio.css">
+  <link rel="stylesheet" href="./project-viewer.css">
+  <script src="./studio.js" defer></script>
+  <script src="./lens.js" defer></script>
+  <script src="./project-viewer.js" defer></script>
 </head>
 <body>
-  <main><h1>仅限受邀访问</h1><p>请使用收到的完整链接打开。</p><noscript>请启用 JavaScript 后重试。</noscript></main>
+  <svg width="0" height="0" class="symbols" aria-hidden="true">
+    <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+  </svg>
+  <a class="skip" href="#work">跳到作品</a>
+  <header class="bar">
+    <a href="#home" class="brand" aria-label="高启立，回到首页"><img src="./assets/stage/star.svg" alt="">GAO QILI</a>
+    <nav aria-label="网站导航">
+      <a href="#work">作品</a><a href="#archive">项目资料</a>
+    </nav>
+  </header>
+  <main id="about">
+    <section id="home" aria-labelledby="intro">
+      <div class="visual">
+        <img class="title-art" src="./assets/stage/title.svg" alt="Portfolio" fetchpriority="high">
+        <div class="hero-model">
+          <img class="qili" src="./assets/stage/qili.webp" width="1402" height="1122" alt="戴蓝星棒球帽的男生，手中悬着四枚玻璃项目图标" fetchpriority="high">
+          <div class="puppets" role="group" aria-label="项目直达">
+            <svg class="thread" viewBox="0 0 1402 1122" aria-hidden="true">
+              <line x1="370.1" y1="253.6" x2="546.8" y2="577.8"/>
+              <line x1="621.1" y1="99.9" x2="773.9" y2="657.5"/>
+              <line x1="249.6" y1="332.1" x2="405.2" y2="743.9"/>
+              <line x1="465.5" y1="158.2" x2="600.1" y2="834.8"/>
+            </svg>
+            <a data-viewer href="./case-vokoo.html" class="charm charm-1" aria-label="打开VOKOO项目" style="--x:39.00%;--y:51.50%;--turn:-6deg;--wait:-1.37s">
+              <span class="jewel"></span><span class="tag">生图引导 ↗</span>
+            </a>
+            <a data-viewer href="./case-heartreel.html" class="charm charm-2" aria-label="打开HeartReel项目" style="--x:55.20%;--y:58.60%;--turn:8deg;--wait:-2.74s">
+              <span class="jewel"></span><span class="tag">短剧解锁 ↗</span>
+            </a>
+            <a data-viewer href="./case-cleaner.html" class="charm charm-3" aria-label="打开Android 工具项目" style="--x:28.90%;--y:66.30%;--turn:-9deg;--wait:-4.11s">
+              <span class="jewel"></span><span class="tag">工具改版 ↗</span>
+            </a>
+            <a data-viewer href="./case-wechat.html" class="charm charm-4" aria-label="打开公众号图文项目" style="--x:42.80%;--y:74.40%;--turn:6deg;--wait:-5.48s">
+              <span class="jewel"></span><span class="tag">图文生成 ↗</span>
+            </a>
+          </div>
+        </div>
+        <canvas id="lens" aria-hidden="true"></canvas>
+      </div>
+      <div class="intro-text">
+        <h1 id="intro">嗨，我是高启立<img src="./assets/stage/star.svg" alt=""></h1>
+        <p>戏剧与影视专业</p>
+        <div class="actions">
+          <a href="#work" class="button pale">探索作品 <svg class="arrow" aria-hidden="true"><use href="#down"/></svg></a>
+          <a href="#archive" class="button">项目资料 <svg class="arrow diagonal" aria-hidden="true"><use href="#up-right"/></svg></a>
+        </div>
+      </div>
+      <button type="button" class="playback" hidden aria-label="暂停动效" title="暂停动效">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M7 5h3v14H7zm7 0h3v14h-3z"/><path class="play" d="M7 4l13 8-13 8Z"/></svg>
+      </button>
+    </section>
+    <section id="work" aria-labelledby="work-title" data-pose="2">
+      <h2 class="chapter" id="work-title" aria-label="作品精选">02 / SELECTED WORKS</h2>
+      <div class="stage">
+        <div class="spotlight" aria-hidden="true"></div>
+        <div class="player" aria-hidden="true"><span class="pose pose-1"></span><span class="pose pose-2"></span><span class="pose pose-3"></span><span class="pose pose-4"></span></div>
+        <div class="folders">
+          <a class="folder f1" data-viewer data-index="1" href="./case-vokoo.html">
+            <span class="folder-back"></span>
+            <span class="pages" aria-hidden="true"><img src="./assets/stage/vokoo-1.jpg" width="605" height="377" loading="lazy" alt=""><img src="./assets/stage/vokoo-2.jpg" width="605" height="377" loading="lazy" alt=""><img src="./assets/stage/vokoo-0.jpg" width="605" height="377" loading="lazy" alt=""></span>
+            <span class="folder-front">
+              <span class="file-type">01 <em>/</em> AI 创作平台</span>
+              <svg class="arrow" aria-hidden="true"><use href="#up-right"/></svg>
+              <strong>VOKOO</strong><span class="topic">点图填词与模型页交付</span>
+            </span>
+          </a>
+          <a class="folder f2" data-viewer data-index="2" href="./case-heartreel.html">
+            <span class="folder-back"></span>
+            <span class="pages" aria-hidden="true"><img src="./assets/stage/heartreel-1.jpg" width="605" height="377" loading="lazy" alt=""><img src="./assets/stage/heartreel-2.jpg" width="605" height="377" loading="lazy" alt=""><img src="./assets/stage/heartreel-0.jpg" width="605" height="377" loading="lazy" alt=""></span>
+            <span class="folder-front">
+              <span class="file-type">02 <em>/</em> 短剧 H5</span>
+              <svg class="arrow" aria-hidden="true"><use href="#up-right"/></svg>
+              <strong>HeartReel</strong><span class="topic">从免费试看接到下一集</span>
+            </span>
+          </a>
+          <a class="folder f3" data-viewer data-index="3" href="./case-cleaner.html">
+            <span class="folder-back"></span>
+            <span class="pages" aria-hidden="true"><img src="./assets/stage/cleaner-1.jpg" width="605" height="377" loading="lazy" alt=""><img src="./assets/stage/cleaner-2.jpg" width="605" height="377" loading="lazy" alt=""><img src="./assets/stage/cleaner-0.jpg" width="605" height="377" loading="lazy" alt=""></span>
+            <span class="folder-front">
+              <span class="file-type">03 <em>/</em> 移动端</span>
+              <svg class="arrow" aria-hidden="true"><use href="#up-right"/></svg>
+              <strong>Android 工具</strong><span class="topic">手机清理与 PDF 阅读</span>
+            </span>
+          </a>
+          <a class="folder f4" data-viewer data-index="4" href="./case-wechat.html">
+            <span class="folder-back"></span>
+            <span class="pages" aria-hidden="true"><img src="./assets/stage/wechat-1.jpg" width="605" height="377" loading="lazy" alt=""><img src="./assets/stage/wechat-2.jpg" width="605" height="377" loading="lazy" alt=""><img src="./assets/stage/wechat-0.jpg" width="605" height="377" loading="lazy" alt=""></span>
+            <span class="folder-front">
+              <span class="file-type">04 <em>/</em> 独立项目</span>
+              <svg class="arrow" aria-hidden="true"><use href="#up-right"/></svg>
+              <strong>公众号图文</strong><span class="topic">讲座录音到推文排版</span>
+            </span>
+          </a>
+        </div>
+      </div>
+      <p class="touch-hint" aria-live="polite">轻触文件夹预览，再次轻触打开</p>
+    </section>
+    <section id="archive" aria-labelledby="archive-title">
+      <div class="contained">
+        <p class="chapter">03 / PROJECT FILES</p>
+        <h2 id="archive-title">项目资料<img src="./assets/stage/star.svg" alt=""></h2>
+        <div class="records">
+          <div class="record"><h3>VOKOO<small>AI 创作平台</small></h3><div class="links"><a data-viewer href="./vokoo-prd.html">PRD 节选<svg class="arrow" aria-hidden="true"><use href="#up-right"/></svg></a><a data-viewer href="./vokoo-map.html">功能导图<svg class="arrow" aria-hidden="true"><use href="#up-right"/></svg></a><a data-viewer href="./vokoo-films.html">投放样片<svg class="arrow" aria-hidden="true"><use href="#up-right"/></svg></a></div></div>
+          <div class="record"><h3>HeartReel<small>短剧 H5</small></h3><div class="links"><a data-viewer href="./heartreel-prd.html">PRD 节选<svg class="arrow" aria-hidden="true"><use href="#up-right"/></svg></a><a data-viewer href="./heartreel-plan.html">早期规划<svg class="arrow" aria-hidden="true"><use href="#up-right"/></svg></a><a data-viewer href="./heartreel-map.html">高保真地图<svg class="arrow" aria-hidden="true"><use href="#up-right"/></svg></a></div></div>
+          <div class="record"><h3>AI 平台研究<small>OpenRouter 与硅基流动</small></h3><div class="links"><a data-viewer href="./case-ai-platform.html">研究过程<svg class="arrow" aria-hidden="true"><use href="#up-right"/></svg></a><a data-viewer href="./ai-platform-comparison-report.html">对比报告<svg class="arrow" aria-hidden="true"><use href="#up-right"/></svg></a></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="contained"><span>© 2026　高启立</span><a href="#home">回到顶部 <svg class="arrow" aria-hidden="true"><use href="#down"/></svg></a></footer>
 </body>
 </html>

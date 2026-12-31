@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HeartReel PRD 节选｜看完免费集，怎样接着看？｜高启立</title>
+  <meta name="description" content="HeartReel 产品需求文档节选。我梳理了从找剧到解锁的观看路径，建议缩小首版范围，并与产品经理讨论试看、广告解锁和会员订阅规则。">
+  <link rel="stylesheet" href="./prd.css">
+  <script defer src="./prd.js"></script>
+  <script src="./project-viewer.js"></script>
+</head>
+<body data-product="heartreel" id="top">
+  <a class="skip" href="#overview">跳至正文</a>
+  <header class="prd-header">
+    <a class="prd-home" href="./index.html">高启立 · 作品集</a>
+    <nav aria-label="项目导航"><a href="./case-heartreel.html#docs">返回项目</a><a href="./heartreel-map.html">高保真地图 ↗</a></nav>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="kicker">产品需求文档节选　 /　 PRD　 v2.1</p>
+        <h1>HeartReel<span>看完免费集，怎样接着看？</span></h1>
+        <p class="summary">我梳理了从找剧到解锁的观看路径，建议缩小首版范围，并与产品经理讨论试看、广告解锁和会员订阅规则。</p>
+        <p class="meta">台湾短剧平台 · H5</p>
+      </div>
+      <a class="preview" href="./case-heartreel.html#play" aria-label="试试选集与解锁"><img src="./assets/heartreel/011.png" width="390" height="844" alt="第 5 集播放页和免费范围"><img src="./assets/heartreel/046.png" width="390" height="844" alt="选集面板显示前六集免费"><img src="./assets/heartreel/039.png" width="390" height="844" alt="第 7 集的两种解锁方式"><span>试看与选集　↗</span></a>
+    </div>
+    <div class="layout">
+      <nav class="prd-toc" aria-label="文档目录">
+        <p>章节目录</p>
+        <ol id="contents">
+          <li><a href="#overview">用户问题</a></li>
+          <li><a href="#scope">产品取舍</a></li>
+          <li><a href="#flow">关键流程</a></li>
+          <li><a href="#requirements">交互规则</a></li>
+          <li><a href="#acceptance">联测用例</a></li>
+          <li><a href="#metrics">效果验证</a></li>
+          <li><a href="#decisions">决策记录</a></li>
+        </ol>
+        <a class="peer" href="./vokoo-prd.html">VOKOO PRD ↗</a>
+      </nav>
+      <article>
+        <p class="source">复盘说明　集数和价格取自设计示例。跨页规则、联测与指标为复盘建议。</p>
+        <section id="overview" aria-labelledby="overview-title">
+          <p class="label"><span>01</span> 用户问题</p>
+          <h2 id="overview-title">点了下一集，为什么没看下去？</h2>
+          <p>观众看完第 6 集离开，可能没看清解锁条件，也可能已经付费却没等到画面。只看解锁按钮的点击数，分不清这两种情况。</p>
+        </section>
+        <section id="scope" aria-labelledby="scope-title">
+          <p class="label"><span>02</span> 产品取舍</p>
+          <h2 id="scope-title">首版先让观众顺利追完一部剧</h2>
+          <p>我建议先做找剧、试看、解锁和续看，保留单集留言。社区、小说和创作中心各自需要内容供给与审核，可以暂缓。</p>
+        </section>
+        <section id="flow" aria-labelledby="flow-title">
+          <p class="label"><span>03</span> 关键流程</p>
+          <h2 id="flow-title">选中第 7 集，何时更新观看记录？</h2>
+          <p>这部剧共 60 集，前 6 集免费。选第 7 集时先确认它已上架，再检查限免、单集购买和会员权益。<strong>等第 7 集第一帧出现</strong>，观看记录才从第 6 集更新。</p>
+        </section>
+        <section id="requirements" aria-labelledby="requirements-title">
+          <p class="label"><span>04</span> 交互规则</p>
+          <h2 id="requirements-title">还差 12 枚金币，下一步去哪？</h2>
+          <p>解锁需要 30 枚，余额只有 18 枚。面板显示差额，并提供领币入口。返回后重新核对价格、余额和观看权限。若仍需付费，等观众确认再扣币。</p>
+            <div class="boards" aria-label="低保真原型节选">
+              <div class="board-nav"><span>低保真原型</span><div role="group" aria-label="切换原型"><button type="button" aria-pressed="true" aria-controls="board-1">余额不足与重试</button><button type="button" aria-pressed="false" aria-controls="board-2">确认与续播</button></div></div>
+              <figure id="board-1">
+                <a class="art" href="./assets/prd/H05-02.svg" aria-label="放大余额不足与重试线框图">
+                  <img width="1120" height="716" src="./assets/prd/H05-02.svg" alt="余额不足与重试低保真原型" loading="lazy">
+                </a>
+                <figcaption><span>访客先登录。余额不足时给出差额，结果未知时先查原交易。</span><a href="./assets/prd/H05-02.svg" class="expand">放大查看 ↗</a></figcaption>
+              </figure>
+              <figure id="board-2">
+                <a class="art" href="./assets/prd/H05-01.svg" aria-label="放大确认与续播线框图">
+                  <img width="1120" height="716" src="./assets/prd/H05-01.svg" alt="确认与续播低保真原型" loading="lazy">
+                </a>
+                <figcaption><span>余额足够时，先确认本次扣款，解锁后回到第 7 集。</span><a href="./assets/prd/H05-01.svg" class="expand">放大查看 ↗</a></figcaption>
+              </figure>
+            </div>
+            <a class="demo-link" href="./case-heartreel.html#play">试试选集与解锁 ↗</a>
+        </section>
+        <section id="acceptance" aria-labelledby="acceptance-title">
+          <p class="label"><span>05</span> 联测用例</p>
+          <h2 id="acceptance-title">扣币后断网，重试会再付一次吗？</h2>
+          <dl class="test"><div><dt>操作</dt><dd>模拟扣币后没有收到结果。重新进入第 7 集，再尝试改用会员解锁。</dd></div><div><dt>预期</dt><dd>先查原交易，结果未明时不创建新订单。若已解锁，直接回到第 7 集。</dd></div></dl>
+        </section>
+        <section id="metrics" aria-labelledby="metrics-title">
+          <p class="label"><span>06</span> 效果验证</p>
+          <h2 id="metrics-title">多少观众真正看到了下一集？</h2>
+          <p>仅统计下一集已经上架且存在收费边界的样本。在自然看完免费末集的观众中，计算<strong>24 小时内看到下一集首帧</strong>的比例。原本就有观看权限和新解锁的观众分开统计。</p>
+        </section>
+        <section id="decisions" aria-labelledby="decisions-title">
+          <p class="label"><span>07</span> 决策记录</p>
+          <h2 id="decisions-title">同样是 NT$330，是否还会扣款？</h2>
+          <p><a href="./heartreel-map.html#p013">月订阅</a>和<a href="./heartreel-map.html#p126">一次性 30 天包</a>在样稿里同价。前者自动续费，后者到期即止。确认页应写清下一次扣款日或到期日，月订阅的计费周期仍待核实。</p>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer>
+    <a href="./case-heartreel.html#docs">← 返回 HeartReel 项目</a>
+    <a href="./vokoo-prd.html">阅读 VOKOO PRD ↗</a>
+  </footer>
+  <dialog aria-labelledby="art-title">
+    <div class="dialog-bar"><strong id="art-title"></strong><button type="button" class="size">原始尺寸</button><button type="button" class="close" autofocus>关闭 ×</button></div>
+    <div class="pan"><img alt=""></div>
+  </dialog>
+</body>
+</html>

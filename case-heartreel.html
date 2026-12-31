@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="我参与了面向台湾市场的短剧产品首版设计，主动建议缩小功能范围。我负责梳理用户路径和界面规范，与产品经理讨论试看、广告解锁和会员订阅规则。">
+  <title>HeartReel｜高启立 · AI 产品作品集</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./responsive.css">
+  <link rel="stylesheet" href="./product.css">
+  <link rel="stylesheet" href="./study.css">
+  <link rel="stylesheet" href="./case-story.css">
+  <script defer src="./script.js"></script>
+  <script defer src="./study.js"></script>
+  <script src="./project-viewer.js"></script>
+</head>
+<body class="case-page study heartreel">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <nav class="nav-pill" aria-label="主要导航">
+    <a href="./index.html">首页</a>
+    <a href="./index.html#work" aria-current="location">项目</a>
+    <a href="./index.html#archive">项目资料</a>
+  </nav>
+  <main id="main" class="wrap">
+    <header class="story-cover">
+      <div class="story-line"><span>PROJECT　02　/　04</span><span>台湾市场 AI 短剧平台</span></div>
+      <div class="story-caption">
+        <h1>HeartReel</h1>
+        <p class="story-tag">从免费试看到解锁下一集</p>
+        <p class="story-detail">我建议首版优先做推荐、播放、选集和解锁，梳理了页面路径与界面规范，并与产品经理讨论广告解锁和会员订阅规则。产品已上线。</p>
+        <dl class="story-stats">
+          <div><dt>1 天</dt><dd>AI 辅助出低保真初稿</dd></div>
+          <div><dt>约 40–50 页</dt><dd>后续用 Pixso 细化的独立页面</dd></div>
+        </dl>
+        <a class="story-start" href="#play">试选第 6 集和第 7 集<span aria-hidden="true">↓</span></a>
+      </div>
+      <a class="story-art" href="#play" tabindex="-1" aria-label="试选第 6 集和第 7 集">
+        <div class="story-phones">
+          <img src="./assets/heartreel/008.png" width="390" height="844" alt="短剧首页">
+          <img src="./assets/heartreel/046.png" width="390" height="844" alt="选集面板">
+          <img src="./assets/heartreel/011.png" width="390" height="844" alt="第 5 集播放界面" fetchpriority="high">
+        </div>
+        <i class="story-glint" aria-hidden="true"></i>
+      </a>
+    </header>
+    <nav class="doc-links" id="docs" aria-label="项目文档">
+      <a href="./heartreel-plan.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9v6m0-3h8m0-6v12m0-12h3m-3 12h3"/><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/></svg><span><strong>早期思维导图</strong><small>Aftercut 阶段的页面规划</small></span><i aria-hidden="true">↗</i></a>
+      <a href="./heartreel-map.html"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 19h4M7 6h10"/></svg><span><strong>高保真页面地图</strong><small>按 8 个模块查看页面与状态</small></span><i aria-hidden="true">↗</i></a>
+      <a href="./heartreel-prd.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg><span><strong>PRD 节选</strong><small>从免费试看走到第 7 集</small></span><i aria-hidden="true">↗</i></a>
+    </nav>
+
+    <section id="map" class="reel-map" aria-labelledby="map-heading">
+      <div class="map-intro">
+        <p class="eyeline">02 A　 /　 首版范围与页面地图</p>
+        <h2 id="map-heading">想看下一集，<br>用户要经过哪些页面？</h2>
+        <p>项目最初叫 Aftercut，后更名为 HeartReel。参考红果和海外短剧产品后，我建议暂缓社区、小说和创作中心，先验证用户看完免费集后是否愿意继续看、愿意怎样解锁。</p>
+        <p>同样是下一集看不了，提示也要区分原因。金币不足时，页面显示还差多少，并提供领币入口。解锁结果暂时无法确认时，用户可以重试，由系统先核对上次的结果。</p>
+        <div class="reel-links"><a class="open-map" href="./heartreel-map.html">打开交互页面地图 ↗</a><a href="#play">体验选集 ↓</a></div>
+      </div>
+      <div class="map-sample">
+        <div class="map-path" role="group" aria-label="切换解锁流程中的设计稿">
+          <button data-step="011">播放页</button>
+          <button data-step="039">解锁下一集</button>
+          <div><button data-step="090">确认扣币</button><button data-step="094" aria-pressed="true">金币不足</button><button data-step="095">结果待确认</button></div>
+        </div>
+        <a class="selected-board" href="./heartreel-map.html#p094">
+          <img src="./assets/heartreel/094.png" width="390" height="844" alt="金币不足提示，还差 12 枚，并提供前往领币入口">
+          <span aria-live="polite">在地图中查看「金币不足」 ↗</span>
+        </a>
+      </div>
+    </section>
+    <p class="note">在<a class="under" href="./heartreel-plan.html">早期思维导图</a>中选一个功能，就能对照后续设计。高保真地图把页面、弹层和异常状态分别展示。</p>
+    <section id="play" class="feature reel-lab" aria-labelledby="reel-title">
+      <div class="lab-copy">
+        <p class="eyeline">02 B　 /　 播放页 · 交互复现</p>
+        <h2 id="reel-title">两个入口，<br>一个底部面板</h2>
+        <p>用户可能想先了解剧情，也可能只想跳到下一集。我把「简介」放在剧名下方，把「选集」放在底部。两个入口打开同一面板，默认显示用户点选的内容。</p>
+        <div class="switches" data-reel role="group" aria-label="切换播放页状态">
+          <button>看简介</button><button aria-pressed="true">选集</button><button>可播集</button><button>锁定集</button>
+        </div>
+        <p class="annotation" aria-live="polite" id="reel-note">第 5 集正在播放。试着在选集面板点第 6 集或第 7 集，看看跨过试看边界时有什么变化。</p>
+      </div>
+      <div class="devices">
+        <figure><figcaption>播放页</figcaption><div class="screen">
+          <img src="./assets/heartreel/011.png" alt="第 5 集播放页，简介和选集分别是两个入口">
+          <button class="hot intro-hit" aria-label="从剧名下方打开简介" data-state="0"></button>
+          <button class="hot episodes-hit" aria-label="从集数打开选集" data-state="1"></button>
+        </div></figure>
+        <figure><figcaption id="reel-caption">选集</figcaption><div class="screen">
+          <img id="reel-display" src="./assets/heartreel/046.png" alt="选集面板">
+          <button class="hot available-hit" aria-label="打开可播放的第 6 集" data-state="2"></button>
+          <button class="hot locked-hit" aria-label="打开锁定的第 7 集" data-state="3"></button>
+        </div></figure>
+      </div>
+    </section>
+    <p class="note">选集示例中，前 6 集免费，第 7 集起可用金币或会员解锁。</p>
+    <nav class="subnav" aria-label="查看解锁过程中的不同状态"><a href="./heartreel-map.html#p090">确认扣币 ↗</a><a href="./heartreel-map.html#p094">余额不足 ↗</a><a href="./heartreel-map.html#p095">结果待确认 ↗</a><a href="./heartreel-map.html#p049">解锁后继续播放 ↗</a></nav>
+    <section class="spread">
+      <div><p class="eyeline">02 C　 /　 后续验证思路</p><h2>用户在哪一步离开？</h2>
+        <ol class="story-flow" aria-label="计划观察的三段转化">
+          <li><small>首次访问</small>完成注册</li>
+          <li><small>开始观看</small>触发解锁</li>
+          <li><small>看到解锁页</small>完成付费</li>
+        </ol>
+      </div>
+      <div class="prose">
+        <p>我会选取同一获客渠道、同一观察期的用户，分开看首次访问到注册、开始观看到触发解锁、看到解锁页到最终付费三段转化。</p>
+        <p>如果开放广告解锁，我会追踪广告完成率与解锁后起播率。评估投放回收时，再把同一批用户的订阅收入和广告收入与获客成本比较。</p>
+      </div>
+    </section>
+    <div class="case-end">
+      <a href="./index.html#work">← 全部项目</a>
+      <a href="./case-cleaner.html"><span>下一个项目</span>Android 工具应用 ↗</a>
+    </div>
+  </main>
+  <footer class="site-end wrap"><a href="./index.html#home">高启立　/　作品集</a><a href="#main">回到顶部 ↑</a></footer>
+</body>
+</html>

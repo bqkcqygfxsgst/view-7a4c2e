@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="高启立参与制作的 VOKOO 投放素材。对照 Seedance 2.5 片头字标和团队成片，按镜头查看 35 段提示词与转录。">
+  <meta property="og:image" content="./assets/showreel/cover.jpg">
+  <title>投放素材展映｜VOKOO · 高启立</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./responsive.css">
+  <link rel="stylesheet" href="./product.css">
+  <link rel="stylesheet" href="./films.css">
+  <script defer src="./films-data.js"></script>
+  <script defer src="./films.js"></script>
+  <script src="./project-viewer.js"></script>
+</head>
+<body class="screening">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <nav class="nav-pill" aria-label="主要导航">
+    <a href="./index.html">首页</a>
+    <a href="./index.html#work" aria-current="location">项目</a>
+    <a href="./index.html#archive">项目资料</a>
+  </nav>
+
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 3.6a1 1 0 0 1 1.52-.86l14 8.4a1 1 0 0 1 0 1.72l-14 8.4A1 1 0 0 1 5 20.4z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7.5 4v16m9-16v16" stroke-width="4" stroke-linecap="butt"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m-5 0 5-5"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8.5q3.5 3.5 0 7M19 5.5q6 6.5 0 13"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v1"/></symbol>
+    <symbol id="i-frame" viewBox="0 0 24 24"><path d="M3 8V4h4m10 0h4v4m0 8v4h-4M7 20H3v-4"/><circle cx="12" cy="12" r="3.5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  </svg>
+
+  <main id="main" class="wrap">
+    <div class="film-links">
+      <a href="./case-vokoo.html#ads"><svg aria-hidden="true"><use href="#i-prev"/></svg>返回 VOKOO 项目</a>
+      <a href="#gallery">浏览全部 12 组 <span aria-hidden="true">↓</span></a>
+    </div>
+    <header class="film-intro">
+      <h1><span lang="en">VOKOO</span> 投放素材展映</h1>
+      <p>我为投放制作视觉素材，包括 Seedance 2.5 片头字标。<br class="wide">成片特效由其他同事完成，运营团队主导投放。</p>
+    </header>
+
+    <section class="viewer" aria-labelledby="film-title" tabindex="-1">
+      <header class="film-heading">
+        <div class="film-index">
+          <span class="eyeline" id="film-index"></span>
+          <div class="stepper">
+            <button type="button" id="previous" aria-label="上一组"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+            <button type="button" id="next" aria-label="下一组"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+          </div>
+        </div>
+        <h2 id="film-title" aria-live="polite">红发女孩的四个世界</h2>
+      </header>
+
+      <figure class="projection">
+        <div class="film-screen" data-ratio="16:9">
+          <video id="film" playsinline muted controls preload="metadata" poster="./assets/showreel/cover.jpg" aria-label="红发女孩的四个世界"></video>
+          <canvas id="freeze-frame" hidden aria-hidden="true"></canvas>
+          <p id="media-error" hidden>视频暂时无法播放。<a href="./assets/showreel/16.mp4">直接打开成片 ↗</a></p>
+        </div>
+        <div class="film-controls" role="group" aria-label="播放控制">
+          <button id="play" type="button" aria-label="从头播放"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+          <output for="time" id="elapsed">00:00.00</output>
+          <input type="range" aria-label="视频时间" id="time" min="0" max="31.488" step="0.001" value="0">
+          <span id="length"></span>
+          <button id="sound" type="button" aria-label="开启声音"><svg aria-hidden="true"><use href="#i-muted"/></svg></button>
+          <button id="fullscreen" type="button" aria-label="全屏播放"><svg aria-hidden="true"><use href="#i-full"/></svg></button>
+        </div>
+        <figcaption class="compare-row">
+          <div id="versions" role="group" aria-label="同一时间切换版本"></div>
+          <button id="still" type="button"><svg aria-hidden="true"><use href="#i-frame"/></svg><span></span></button>
+        </figcaption>
+      </figure>
+
+      <div class="commentary">
+        <p id="summary"></p>
+        <div id="cues" role="group" aria-label="查看提示词并定位成片"></div>
+        <div class="prompt-head">
+          <h3 id="prompt-name"></h3>
+          <button id="cue-time" type="button"></button>
+        </div>
+        <div class="prompt-pane">
+          <div id="film-prompt" tabindex="0" role="region" aria-labelledby="prompt-name"></div>
+        </div>
+        <div class="prompt-actions">
+          <button type="button" id="expand"><svg aria-hidden="true"><use href="#i-full"/></svg>查看全文</button>
+          <button type="button" class="copy"><svg aria-hidden="true"><use href="#i-copy"/></svg><span role="status">复制提示词</span></button>
+        </div>
+        <p class="source-note" id="source"></p>
+      </div>
+    </section>
+
+    <noscript>请启用 JavaScript 以切换影片并查看分镜。<a href="./assets/showreel/16.mp4">直接观看《红发女孩的四个世界》</a></noscript>
+
+    <section id="gallery" aria-labelledby="gallery-heading">
+      <header class="gallery-head">
+        <h2 id="gallery-heading">全部素材</h2>
+        <p class="folio-label">12 组画面　/　16 条成片　/　35 段提示词与转录</p>
+      </header>
+      <div id="film-grid"></div>
+      <p class="film-notes">同一画面的不同版本归为一组。分镜按成片时间定位，提示词中的秒数从每段开头算起。复盘时，我按成片重构了提示词，粉衣舞者的英文部分按画面转录。</p>
+    </section>
+  </main>
+  <footer class="site-end wrap">
+    <a href="./case-vokoo.html#ads">← 返回 VOKOO 项目</a>
+    <a href="./index.html">作品集首页</a>
+    <a href="#main">回到顶部 ↑</a>
+  </footer>
+
+  <dialog id="reader" aria-labelledby="reader-title">
+    <header>
+      <div><p class="eyeline" id="reader-film"></p><h2 id="reader-title"></h2></div>
+      <form method="dialog"><button aria-label="关闭全文" autofocus><svg aria-hidden="true"><use href="#i-close"/></svg></button></form>
+    </header>
+    <div id="reader-text" tabindex="0"></div>
+    <footer>
+      <p class="source-note" id="reader-source"></p>
+      <button type="button" class="copy"><svg aria-hidden="true"><use href="#i-copy"/></svg><span role="status">复制提示词</span></button>
+    </footer>
+  </dialog>
+</body>
+</html>

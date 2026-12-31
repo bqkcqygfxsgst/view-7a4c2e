@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 240" preserveAspectRatio="none">
+  <title>PORTFOLIO</title>
+  <defs>
+    <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff"/><stop offset=".29" stop-color="#f9faff"/><stop offset=".57" stop-color="#d9e1f2"/><stop offset="1" stop-color="#717f9f"/>
+    </linearGradient>
+    <path id="round" fill-rule="evenodd" d="M0 51Q0 0 51 0T102 51V189Q102 240 51 240T0 189ZM43 46V194Q43 205 51 205T59 194V46Q59 35 51 35T43 46Z"/>
+  </defs>
+  <g fill="url(#silver)" fill-rule="evenodd">
+    <path d="M0 3H53Q99 3 99 48V100Q99 146 54 146H43V237H0ZM43 38V111H49Q57 111 57 101V48Q57 38 49 38Z"/>
+    <use href="#round" x="105"/>
+    <path d="M215 3H268Q315 3 315 48V85Q315 112 294 120Q315 128 315 154V213L317 237H273L272 218V146Q272 135 264 135H258V237H215ZM258 38V101H264Q272 101 272 91V48Q272 38 264 38Z"/>
+    <path d="M320 3H418V42H391V237H347V42H320Z"/>
+    <path d="M424 3H509V42H467V98H503V136H467V237H424Z"/>
+    <use href="#round" x="514"/>
+    <path d="M624 3H667V197H704V237H624ZM708 3H751V237H708Z"/>
+    <use href="#round" x="758"/>
+  </g>
+</svg>

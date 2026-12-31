@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenRouter × 硅基流动｜AI 平台官网对比报告</title>
+  <style>
+    :root {
+      --paper: oklch(97.5% 0.008 88);
+      --ink: oklch(18% 0.018 275);
+      --muted: oklch(49% 0.018 275);
+      --line: oklch(87% 0.012 275);
+      --violet: oklch(56% 0.29 292);
+      --violet-soft: oklch(93% 0.045 292);
+      --blue: oklch(66% 0.17 238);
+      --blue-soft: oklch(94% 0.036 238);
+      --green: oklch(67% 0.15 158);
+      --amber: oklch(72% 0.16 76);
+      --red: oklch(60% 0.19 26);
+      --white: #fff;
+      --shadow: 0 12px 30px rgba(21, 20, 28, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #d9d8d4; color: var(--ink); }
+    body {
+      font-family: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    @page { size: 13.333in 7.5in; margin: 0; }
+
+    .page {
+      position: relative;
+      width: 13.333in;
+      height: 7.5in;
+      margin: 18px auto;
+      padding: 42px 54px 36px;
+      background: var(--paper);
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+    .page::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      border: 1px solid rgba(75, 69, 93, 0.08);
+      right: -170px;
+      top: -170px;
+      pointer-events: none;
+    }
+    .page-number {
+      position: absolute;
+      right: 54px;
+      bottom: 20px;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-size: 54px; line-height: 1.06; letter-spacing: -0.045em; margin-bottom: 20px; }
+    h2 { font-size: 34px; line-height: 1.14; letter-spacing: -0.035em; margin-bottom: 20px; }
+    h3 { font-size: 18px; line-height: 1.3; letter-spacing: -0.012em; margin-bottom: 8px; }
+    p, li { font-size: 16px; line-height: 1.55; }
+    .lead { font-size: 22px; line-height: 1.48; color: oklch(31% 0.025 275); }
+    .small { font-size: 13px; line-height: 1.45; color: var(--muted); }
+    .caption { font-size: 12px; line-height: 1.4; color: var(--muted); }
+    .source {
+      position: absolute;
+      left: 54px;
+      bottom: 18px;
+      max-width: 1040px;
+      font-size: 10px;
+      line-height: 1.35;
+      color: oklch(53% 0.017 275);
+    }
+    .source a { text-decoration: underline; text-decoration-color: rgba(80, 76, 91, 0.3); }
+    .accent-or { color: var(--violet); }
+    .accent-sf { color: var(--blue); }
+    .mark { background: linear-gradient(transparent 62%, oklch(87% 0.11 89 / 0.7) 0); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .card {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.62);
+      padding: 20px;
+      border-radius: 14px;
+    }
+    .card.flat { border-radius: 6px; }
+    .or-card { border-top: 4px solid var(--violet); }
+    .sf-card { border-top: 4px solid var(--blue); }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 27px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .02em;
+      background: var(--white);
+      border: 1px solid var(--line);
+    }
+    .tag.or { color: var(--violet); border-color: oklch(82% 0.10 292); background: var(--violet-soft); }
+    .tag.sf { color: oklch(50% 0.18 238); border-color: oklch(84% 0.075 238); background: var(--blue-soft); }
+    .tag.dark { color: var(--white); background: var(--ink); border-color: var(--ink); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .dot.or { background: var(--violet); }
+    .dot.sf { background: var(--blue); }
+
+    .shot {
+      position: relative;
+      overflow: hidden;
+      background: #ecebea;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+    .shot img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top; }
+    .shot-label {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 6px 9px;
+      border-radius: 7px;
+      background: rgba(18,17,22,.88);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .03em;
+    }
+    .callout {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--ink);
+      color: white;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 0 0 4px rgba(255,255,255,.8);
+    }
+
+    .metric { padding-top: 10px; border-top: 1px solid var(--line); }
+    .metric strong { font-size: 27px; letter-spacing: -0.04em; display: block; margin-bottom: 2px; white-space: nowrap; }
+    .metric span { font-size: 12px; color: var(--muted); }
+
+    .matrix {
+      position: relative;
+      height: 236px;
+      border-left: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(to right, transparent 49.8%, var(--line) 50%, transparent 50.2%),
+        linear-gradient(to bottom, transparent 49.8%, var(--line) 50%, transparent 50.2%);
+    }
+    .matrix .axis-x, .matrix .axis-y { position: absolute; font-size: 11px; color: var(--muted); }
+    .matrix .axis-x.left { left: 0; bottom: -23px; }
+    .matrix .axis-x.right { right: 0; bottom: -23px; }
+    .matrix .axis-y.top { left: -4px; top: -21px; }
+    .matrix .axis-y.bottom { left: -4px; bottom: 8px; transform: rotate(-90deg); transform-origin: left bottom; }
+    .matrix-point {
+      position: absolute;
+      width: 112px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      color: white;
+      font-weight: 750;
+      font-size: 13px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .matrix-point.or { background: var(--violet); left: 26%; top: 22%; }
+    .matrix-point.sf { background: var(--blue); left: 59%; top: 59%; }
+
+    .compare-row {
+      display: grid;
+      grid-template-columns: 1.55fr .65fr .65fr;
+      gap: 10px;
+      align-items: center;
+      min-height: 34px;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+    .compare-row.header { font-weight: 750; color: var(--muted); }
+    .score-pill { display: inline-block; padding: 5px 8px; border-radius: 7px; font-weight: 750; text-align: center; }
+    .score-pill.or { color: var(--violet); background: var(--violet-soft); }
+    .score-pill.sf { color: oklch(49% 0.17 238); background: var(--blue-soft); }
+
+    .site-map { display: flex; flex-direction: column; gap: 11px; }
+    .node-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .node {
+      padding: 9px 12px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 650;
+    }
+    .node.or-main { color: var(--violet); border-color: oklch(77% 0.13 292); background: var(--violet-soft); }
+    .node.sf-main { color: oklch(49% 0.17 238); border-color: oklch(79% 0.10 238); background: var(--blue-soft); }
+    .branch { width: 1px; height: 13px; background: var(--line); margin-left: 20px; }
+    .flow-table { width: 100%; border-collapse: collapse; }
+    .flow-table th, .flow-table td { text-align: left; border-bottom: 1px solid var(--line); padding: 10px 8px; font-size: 12px; }
+    .flow-table th { color: var(--muted); font-weight: 700; }
+
+    .heatmap { display: grid; grid-template-columns: 1.65fr .55fr .55fr; }
+    .heatmap > div { min-height: 34px; padding: 8px 10px; border-bottom: 1px solid var(--line); font-size: 12px; }
+    .heatmap .head { font-weight: 750; color: var(--muted); }
+    .heatmap .cell { text-align: center; font-weight: 900; }
+    .full { color: var(--green); }
+    .mid { color: var(--amber); }
+    .low { color: oklch(66% 0.02 275); }
+
+    .journey { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 10px; }
+    .journey-step { position: relative; min-height: 92px; padding: 12px 10px; background: white; border: 1px solid var(--line); border-radius: 9px; }
+    .journey-step::after { content: "→"; position: absolute; right: -10px; top: 33px; color: var(--muted); font-size: 15px; z-index: 2; }
+    .journey-step:last-child::after { display: none; }
+    .journey-step b { display: block; font-size: 12px; margin-bottom: 5px; }
+    .journey-step span { display: block; font-size: 10px; color: var(--muted); line-height: 1.4; }
+    .domain { margin-top: 7px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9px !important; }
+    .risk { border-color: oklch(83% 0.09 76); background: oklch(97% 0.025 76); }
+
+    .funnel { display: grid; grid-template-columns: 112px 1fr 1fr; border-top: 1px solid var(--line); }
+    .funnel > div { min-height: 60px; border-bottom: 1px solid var(--line); padding: 11px; font-size: 12px; }
+    .funnel .stage { font-weight: 800; background: rgba(255,255,255,.5); }
+    .funnel .or-col { border-left: 3px solid var(--violet-soft); }
+    .funnel .sf-col { border-left: 3px solid var(--blue-soft); }
+
+    .quote-card { position: relative; padding: 18px 20px; background: var(--ink); color: white; border-radius: 12px; }
+    .quote-card .quote { font-size: 22px; line-height: 1.36; letter-spacing: -0.025em; margin-bottom: 10px; }
+    .quote-card .explain { color: rgba(255,255,255,.67); font-size: 12px; }
+
+    .score-line { display: grid; grid-template-columns: 170px 1fr 48px; align-items: center; gap: 12px; margin-bottom: 13px; }
+    .score-line .label { font-size: 13px; font-weight: 700; }
+    .bar { height: 13px; background: oklch(90% 0.009 275); border-radius: 999px; overflow: hidden; }
+    .bar span { display: block; height: 100%; border-radius: inherit; }
+    .bar.or span { background: var(--violet); }
+    .bar.sf span { background: var(--blue); }
+    .score-line b { font-size: 16px; text-align: right; }
+    .score-table { width: 100%; border-collapse: collapse; }
+    .score-table th, .score-table td { padding: 9px 8px; border-bottom: 1px solid var(--line); font-size: 12px; text-align: left; }
+    .score-table th { color: var(--muted); }
+
+    .priority { display: grid; grid-template-columns: 55px 1.15fr 1.7fr 1fr; gap: 10px; align-items: center; min-height: 50px; border-bottom: 1px solid var(--line); }
+    .priority .p { width: 34px; height: 25px; display: grid; place-items: center; border-radius: 6px; background: var(--ink); color: white; font-size: 11px; font-weight: 800; }
+    .priority b { font-size: 13px; }
+    .priority span { font-size: 11px; line-height: 1.4; color: var(--muted); }
+    .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 15px; }
+    .timeline .phase { border-top: 4px solid var(--ink); padding-top: 10px; }
+    .timeline b { font-size: 14px; display: block; margin-bottom: 5px; }
+    .timeline span { font-size: 11px; line-height: 1.45; color: var(--muted); }
+
+    .cover { padding: 46px 54px 36px; }
+    .cover h1 { font-size: 58px; max-width: 860px; }
+    .cover .sub { font-size: 20px; max-width: 840px; color: var(--muted); }
+    .cover-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 27px; }
+    .cover-shots .shot { height: 230px; border-radius: 16px; }
+    .cover-path {
+      position: absolute;
+      left: 54px;
+      right: 54px;
+      bottom: 42px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .cover-path b { color: var(--ink); }
+    .arrow { color: oklch(63% 0.02 275); }
+
+    .portfolio-back {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 30;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 38px;
+      padding: 0 14px;
+      border: 1px solid rgba(21, 20, 28, 0.16);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 8px 24px rgba(21, 20, 28, 0.1);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      backdrop-filter: blur(12px);
+      transition: background-color 180ms ease, transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .portfolio-back:hover { background: var(--white); transform: translateY(-2px); }
+
+    @media screen {
+      .page {
+        width: min(100%, 13.333in);
+        min-height: 7.5in;
+        height: auto;
+        padding-bottom: 64px;
+      }
+      .cover { padding-bottom: 92px; }
+      .cover-path { flex-wrap: wrap; }
+      .source { right: 140px; }
+      .grid-2 > *, .grid-3 > *, .grid-4 > * { min-width: 0; }
+      .domain { overflow-wrap: anywhere; }
+      html.report-motion .page {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0);
+        transition: opacity 380ms ease-out, transform 580ms cubic-bezier(0.23, 1, 0.32, 1);
+        will-change: opacity, transform;
+      }
+      html.report-motion .page.is-visible {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @media screen and (max-width: 820px) {
+      html, body { background: #d9d8d4; overflow-x: clip; }
+      .portfolio-back {
+        top: 10px;
+        right: 10px;
+        min-height: 34px;
+        padding: 0 11px;
+        font-size: 11px;
+      }
+      .page,
+      .cover {
+        width: 100%;
+        height: auto;
+        min-height: 100svh;
+        margin: 0 0 10px;
+        padding: 72px 20px 28px;
+        overflow: clip;
+      }
+      .page::after {
+        width: 160px;
+        height: 160px;
+        right: -106px;
+        top: -106px;
+      }
+      .eyebrow { font-size: 11px; margin-bottom: 8px; }
+      h1,
+      .cover h1 { max-width: 10ch; font-size: clamp(2.55rem, 12vw, 4rem); line-height: 1.08; }
+      h2 { font-size: clamp(1.95rem, 8vw, 2.75rem); line-height: 1.15; margin-bottom: 16px; }
+      h3 { font-size: 17px; }
+      p, li { font-size: 15px; }
+      .lead { font-size: 18px; }
+      .small { font-size: 12px; }
+      .caption { font-size: 11px; }
+      .grid-2,
+      .grid-3,
+      .grid-4 { grid-template-columns: 1fr !important; gap: 12px; }
+      .card { padding: 16px; border-radius: 12px; }
+      .cover-shots { grid-template-columns: 1fr; gap: 12px; margin-top: 20px; }
+      .cover-shots .shot { height: auto; aspect-ratio: 16 / 9; }
+      .cover-path {
+        position: static;
+        flex-wrap: wrap;
+        margin-top: 20px;
+        gap: 7px;
+        font-size: 12px;
+      }
+      .page-number,
+      .source {
+        position: static;
+        display: block;
+        max-width: none;
+        margin-top: 20px;
+      }
+      .page-number { text-align: right; font-size: 11px; }
+      .source { font-size: 10px; }
+      .matrix { height: 200px; margin: 28px 12px 0 22px !important; }
+      .matrix-point { width: 96px; font-size: 11px; }
+      .compare-row { grid-template-columns: minmax(0, 1.45fr) .6fr .6fr; font-size: 11px; }
+      .site-map { gap: 8px; }
+      .node { padding: 7px 9px; font-size: 11px; }
+      .flow-table { display: block !important; overflow-x: auto !important; }
+      .flow-table th,
+      .flow-table td { min-width: 94px; padding: 8px 6px; font-size: 11px; }
+      .heatmap { grid-template-columns: minmax(0, 1.6fr) .55fr .55fr; }
+      .heatmap > div { padding: 7px 6px; font-size: 11px; }
+      .journey { grid-template-columns: 1fr; gap: 8px; }
+      .journey-step { min-height: auto; padding: 11px; }
+      .journey-step::after { display: none; }
+      .funnel { grid-template-columns: 68px minmax(7.5rem, 1fr) minmax(7.5rem, 1fr); overflow-x: auto; }
+      .funnel > div { min-height: 54px; padding: 8px; font-size: 11px; }
+      .quote-card { padding: 16px 17px; }
+      .quote-card .quote { font-size: 19px !important; }
+      .score-line { grid-template-columns: 108px minmax(0, 1fr) 38px; gap: 8px; margin-bottom: 10px; }
+      .score-line .label { font-size: 11px; }
+      .score-line b { font-size: 14px; }
+      .score-table { display: block !important; overflow-x: auto; }
+      .score-table th,
+      .score-table td { min-width: 108px; padding: 8px 6px; font-size: 11px; }
+      .priority { grid-template-columns: 38px minmax(0, 1fr); gap: 7px; padding: 9px 0; }
+      .priority .p { grid-row: span 2; }
+      .priority b,
+      .priority span:not(.p) { grid-column: 2; }
+      .timeline { grid-template-columns: 1fr; gap: 12px; }
+    }
+
+    @media print {
+      html, body { background: white; }
+      .page { margin: 0; box-shadow: none; }
+      .portfolio-back { display: none; }
+      html.report-motion .page { opacity: 1; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .portfolio-back,
+      html.report-motion .page { transition: none; }
+    }
+  </style>
+  <script src="./project-viewer.js"></script>
+</head>
+<body>
+  <a class="portfolio-back" href="./index.html#work" aria-label="返回作品集项目索引">← 返回作品集</a>
+
+  <section class="page cover">
+    <div class="eyebrow">AI 官网竞争力研究 · 2026.09</div>
+    <h1>从“看懂”到“调用”<br /><span class="accent-or">OpenRouter</span> × <span class="accent-sf">硅基流动</span></h1>
+    <p class="sub">看两家 AI 平台怎样帮开发者理解平台、挑选模型，并完成第一次调用。</p>
+    <div class="cover-shots">
+      <figure class="shot">
+        <img src="./assets/ai-platform-report/or-home.png" alt="OpenRouter 官网首页" />
+        <figcaption class="shot-label">OPENROUTER · GLOBAL</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="./assets/ai-platform-report/sf-home.png" alt="硅基流动官网首页" />
+        <figcaption class="shot-label">SILICONFLOW · CHINA</figcaption>
+      </figure>
+    </div>
+    <div class="cover-path"><b>用户路径</b><span class="arrow">→</span>理解平台<span class="arrow">→</span>发现模型<span class="arrow">→</span>完成选择<span class="arrow">→</span>首次调用<span class="arrow">→</span>建立信任</div>
+    <div class="page-number">01 / 09</div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">01 · Executive Summary</div>
+    <h2>不只是比谁更好看，而是看两条不同的用户路径</h2>
+    <div class="grid-2" style="grid-template-columns: 1.08fr .92fr;">
+      <div>
+        <div class="grid-2">
+          <article class="card or-card">
+            <span class="tag or"><i class="dot or"></i>OpenRouter</span>
+            <h3 style="margin-top:14px;">模型聚合 + 选型工具</h3>
+            <p>通过一个接口、动态数据、榜单和路由能力，把大量模型变成可查、可比、可调用的选择。</p>
+            <div class="grid-4" style="margin-top:16px;">
+              <div class="metric"><strong>300T+</strong><span>月 Token</span></div>
+              <div class="metric"><strong>10M+</strong><span>全球用户</span></div>
+              <div class="metric"><strong>80+</strong><span>供应商</span></div>
+              <div class="metric"><strong>500+</strong><span>模型</span></div>
+            </div>
+          </article>
+          <article class="card sf-card">
+            <span class="tag sf"><i class="dot sf"></i>硅基流动</span>
+            <h3 style="margin-top:14px;">模型云服务 + 企业推理方案</h3>
+            <p>官网产品矩阵涵盖模型 API、预留实例、推理加速和私有化部署，同时提供模型中心供开发者自助选型。</p>
+            <div class="grid-3" style="margin-top:16px;">
+              <div class="metric"><strong>100+</strong><span>主流模型</span></div>
+              <div class="metric"><strong>-70%</strong><span>官网口径：延迟最高可降</span></div>
+              <div class="metric"><strong>3–5×</strong><span>官网口径：吞吐提升</span></div>
+            </div>
+          </article>
+        </div>
+        <div class="quote-card" style="margin-top:18px;">
+          <div class="quote">海外聚合平台的官网，本质上是一套<span style="color:oklch(80% .13 292)">在线决策系统</span>，而不仅是品牌宣传页。</div>
+          <div class="explain">核心竞争力：让用户快速理解差异、降低选型成本，并把证据直接连接到下一步操作。</div>
+        </div>
+      </div>
+      <div class="card" style="padding:22px 25px 34px;">
+        <h3>两家平台的相对位置</h3>
+        <div class="matrix" style="margin:31px 12px 0 30px;">
+          <span class="axis-y top">模型聚合 / 选型</span>
+          <span class="axis-y bottom">基础设施 / 交付</span>
+          <span class="axis-x left">开发者自助</span>
+          <span class="axis-x right">企业服务</span>
+          <div class="matrix-point or">OpenRouter</div>
+          <div class="matrix-point sf">硅基流动</div>
+        </div>
+        <p class="small" style="margin-top:34px; margin-bottom:0;">这是对公开官网的信息表达和任务入口的观察，不代表底层模型或推理性能的绝对优劣。</p>
+      </div>
+    </div>
+    <div class="source">来源：<a href="https://openrouter.ai/">OpenRouter 官网</a>、<a href="https://openrouter.ai/docs/guides/routing/provider-selection">路由文档</a>；<a href="https://www.siliconflow.cn/">硅基流动官网</a>、<a href="https://docs.siliconflow.cn/docs/userguide/introduction">平台介绍</a>。访问日期 2026-09-03。</div>
+    <div class="page-number">02 / 09</div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">02 · First Impression</div>
+    <h2>首屏：<span class="accent-or">价值主张</span> vs <span class="accent-sf">产品发布橱窗</span></h2>
+    <div class="grid-2">
+      <div>
+        <figure class="shot" style="height:275px; margin:0;">
+          <img src="./assets/ai-platform-report/or-home.png" alt="OpenRouter 首屏" />
+          <figcaption class="shot-label">OPENROUTER</figcaption>
+          <span class="callout" style="left:45%; top:28%;">1</span>
+          <span class="callout" style="left:45%; top:54%;">2</span>
+          <span class="callout" style="left:74%; top:75%;">3</span>
+        </figure>
+        <div class="grid-3" style="margin-top:12px; gap:10px;">
+          <div class="small"><b>1</b> 一句话定义品类</div>
+          <div class="small"><b>2</b> 双入口对应开始 / 探索</div>
+          <div class="small"><b>3</b> 规模数据建立信任</div>
+        </div>
+      </div>
+      <div>
+        <figure class="shot" style="height:275px; margin:0;">
+          <img src="./assets/ai-platform-report/sf-home.png" alt="硅基流动首屏" />
+          <figcaption class="shot-label">SILICONFLOW</figcaption>
+          <span class="callout" style="left:47%; top:30%;">1</span>
+          <span class="callout" style="left:46%; top:57%;">2</span>
+          <span class="callout" style="left:15%; top:12%;">3</span>
+        </figure>
+        <div class="grid-3" style="margin-top:12px; gap:10px;">
+          <div class="small"><b>1</b> 新品信息占据主视觉</div>
+          <div class="small"><b>2</b> 行动入口随首屏变化</div>
+          <div class="small"><b>3</b> 企业产品入口保持可见</div>
+        </div>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top:18px; grid-template-columns: 1.15fr .85fr;">
+      <div class="card" style="padding:14px 18px;">
+        <div class="compare-row header"><span>公开页面体验评分 / 10</span><span>OpenRouter</span><span>硅基流动</span></div>
+        <div class="compare-row"><span>5 秒理解度</span><span class="score-pill or">9.4</span><span class="score-pill sf">7.6</span></div>
+        <div class="compare-row"><span>首要行动清晰度</span><span class="score-pill or">9.2</span><span class="score-pill sf">8.0</span></div>
+        <div class="compare-row"><span>数据与可信证明</span><span class="score-pill or">9.4</span><span class="score-pill sf">8.8</span></div>
+      </div>
+      <div class="card" style="padding:17px 19px;">
+        <span class="tag dark">内容建议</span>
+        <p style="margin:11px 0 5px;"><b>固定核心主张，动态发布降级。</b></p>
+        <p class="small" style="margin:0;">硅基流动可保留新品公告，但让“平台是什么 + 给谁用 + 为什么可信”始终占据首屏主位。</p>
+      </div>
+    </div>
+    <div class="source">截图与文案：<a href="https://openrouter.ai/">OpenRouter 首页</a>；<a href="https://www.siliconflow.cn/">硅基流动首页</a>。评分是本报告基于公开页面的研究判断。</div>
+    <div class="page-number">03 / 09</div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">03 · Information Architecture</div>
+    <h2>一个按“决策任务”组织，一个按“产品能力”组织</h2>
+    <div class="grid-2" style="grid-template-columns: 1fr 1fr;">
+      <article class="card or-card" style="padding:17px 20px;">
+        <span class="tag or">OpenRouter · 任务网络</span>
+        <div class="site-map" style="margin-top:14px;">
+          <div class="node-row"><span class="node or-main">Homepage</span><span class="node">Search ⌘K</span><span class="node">Sign Up</span></div>
+          <div class="branch"></div>
+          <div class="node-row"><span class="node">Models</span><span class="node">Discover</span><span class="node">Rankings</span><span class="node">Benchmarks</span></div>
+          <div class="branch"></div>
+          <div class="node-row"><span class="node">Pricing</span><span class="node">Chat</span><span class="node">Apps</span><span class="node">Docs</span><span class="node">Enterprise</span></div>
+        </div>
+        <p class="small" style="margin:13px 0 0;">优势：从发现、验证到接入都可一跳进入。代价：顶部同级概念较多，新用户需要解释入口之间的关系。</p>
+      </article>
+      <article class="card sf-card" style="padding:17px 20px;">
+        <span class="tag sf">硅基流动 · 能力树</span>
+        <div class="site-map" style="margin-top:14px;">
+          <div class="node-row"><span class="node sf-main">Homepage</span><span class="node">登录</span></div>
+          <div class="branch"></div>
+          <div class="node-row"><span class="node">产品</span><span class="node">模型</span><span class="node">价格</span><span class="node">文档</span><span class="node">生态合作</span><span class="node">关于</span></div>
+          <div class="branch"></div>
+          <div class="node-row"><span class="node">模型 API</span><span class="node">预留实例</span><span class="node">推理加速</span><span class="node">私有化部署</span></div>
+        </div>
+        <p class="small" style="margin:13px 0 0;">优势：企业采购能快速看见完整产品矩阵。代价：官网、Cloud、账号和文档分布在多个子域，用户更需要靠清晰导航才能顺着完成下一步。</p>
+      </article>
+    </div>
+    <div class="grid-2" style="margin-top:18px; grid-template-columns: .92fr 1.08fr;">
+      <div class="quote-card" style="padding:16px 19px;">
+        <div class="quote" style="font-size:20px;">信息架构反映商业重心：<br /><span style="color:oklch(80% .13 292)">OpenRouter 先帮用户做选择</span>，<br /><span style="color:oklch(83% .10 238)">硅基流动先证明自己能交付。</span></div>
+      </div>
+      <table class="flow-table card" style="padding:0; overflow:hidden; display:table;">
+        <thead><tr><th>核心任务</th><th>OpenRouter</th><th>硅基流动</th><th>主要差异</th></tr></thead>
+        <tbody>
+          <tr><td>发现模型</td><td>Models / Discover</td><td>模型中心</td><td>动态数据 vs 场景入口</td></tr>
+          <tr><td>判断模型</td><td>榜单、基准、价格、用量</td><td>标签、参数、价格</td><td>独立证据层厚度</td></tr>
+          <tr><td>开始接入</td><td>站内 Docs / API Key</td><td>Cloud + Account + Docs</td><td>跨域上下文切换</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="source">基于公开导航与页面结构：<a href="https://openrouter.ai/">openrouter.ai</a>；<a href="https://www.siliconflow.cn/">siliconflow.cn</a>；访问日期 2026-09-03。</div>
+    <div class="page-number">04 / 09</div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">04 · Model Discovery</div>
+    <h2>模型目录的关键，不是“多”，而是让用户敢于做选择</h2>
+    <div class="grid-2" style="grid-template-columns: 1.18fr .82fr; gap:22px;">
+      <div>
+        <div class="grid-2" style="gap:14px;">
+          <figure class="shot" style="height:282px; margin:0;">
+            <img src="./assets/ai-platform-report/or-models.png" alt="OpenRouter Models 页面" />
+            <figcaption class="shot-label">OPENROUTER · MODELS</figcaption>
+          </figure>
+          <figure class="shot" style="height:282px; margin:0;">
+            <img src="./assets/ai-platform-report/sf-models.png" alt="硅基流动模型中心" />
+            <figcaption class="shot-label">SILICONFLOW · 模型中心</figcaption>
+          </figure>
+        </div>
+        <div class="grid-2" style="margin-top:13px; gap:14px;">
+          <div class="card" style="padding:14px 16px;">
+            <h3 class="accent-or">数据型发现</h3>
+            <p class="small" style="margin:0;">价格、上下文、供应商、用量、速度和数据政策 / 路由等信息，帮助开发者细看模型；Discover 再把数据整理成“最佳价值 / 最快 / 最强”等起点。</p>
+          </div>
+          <div class="card" style="padding:14px 16px;">
+            <h3 class="accent-sf">场景型发现</h3>
+            <p class="small" style="margin:0;">模型中心支持按模型名、厂商和应用场景查找，并用“对话 / 生图 / 语音 / 视频”和 RAG、文案创作、Vibe Coding 等标签组织内容；卡片展示厂商、发布时间、功能和输入 / 输出价格。</p>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="padding:14px 17px;">
+        <div class="heatmap">
+          <div class="head">公开功能</div><div class="head">OR</div><div class="head">SF</div>
+          <div>关键词搜索</div><div class="cell full">●</div><div class="cell full">●</div>
+          <div>模态 / 类型筛选</div><div class="cell full">●</div><div class="cell full">●</div>
+          <div>应用场景标签</div><div class="cell mid">◐</div><div class="cell full">●</div>
+          <div>价格 / 上下文信息</div><div class="cell full">●</div><div class="cell mid">◐</div>
+          <div>用量 / 趋势数据</div><div class="cell full">●</div><div class="cell low">○</div>
+          <div>速度 / 服务商信息</div><div class="cell full">●</div><div class="cell mid">◐</div>
+          <div>隐私 / 路由维度</div><div class="cell full">●</div><div class="cell low">○</div>
+          <div>编辑化推荐 / 热门入口</div><div class="cell full">●</div><div class="cell mid">◐</div>
+        </div>
+        <div class="small" style="margin-top:12px;">● 完整可见　◐ 部分呈现　○ 公开目录未突出。OpenRouter 的数据政策标签为平台基于已知信息的标注，并非第三方政策的最终证明。</div>
+        <div class="quote-card" style="margin-top:14px; padding:15px 17px;">
+          <div class="quote" style="font-size:18px;">OpenRouter 把“数据”变成内容；硅基流动把“场景”变成导航。</div>
+          <div class="explain">最佳方案应把两者结合：专业筛选 + 新手推荐 + 可解释证据。</div>
+        </div>
+      </div>
+    </div>
+    <div class="source">来源：<a href="https://openrouter.ai/models">OpenRouter Models</a>、<a href="https://openrouter.ai/discover">Discover</a>；<a href="https://www.siliconflow.cn/models">硅基流动模型中心</a>。</div>
+    <div class="page-number">05 / 09</div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">05 · Developer Activation</div>
+    <h2>功能不难，真正的阻力来自“下一步在哪里”</h2>
+    <div class="card" style="padding:14px 17px 16px;">
+      <div style="display:flex; align-items:center; gap:10px;"><span class="tag or">OpenRouter</span><span class="small">在同一品牌体系内完成发现、阅读文档和调用；密钥在账户设置中创建。</span></div>
+      <div class="journey">
+        <div class="journey-step"><b>1. 理解</b><span>统一接口 + 双 CTA</span><span class="domain">openrouter.ai</span></div>
+        <div class="journey-step"><b>2. 选模型</b><span>Models / Discover</span><span class="domain">/models</span></div>
+        <div class="journey-step"><b>3. 看价格</b><span>模型价格与套餐</span><span class="domain">/pricing</span></div>
+        <div class="journey-step"><b>4. 获取 Key</b><span>账户设置中创建</span><span class="domain">/settings/keys</span></div>
+        <div class="journey-step"><b>5. 读 Quickstart</b><span>API / SDK / Agent 选路</span><span class="domain">/docs</span></div>
+        <div class="journey-step"><b>6. 首次请求</b><span>替换 URL、Key、Model</span><span class="domain">API</span></div>
+      </div>
+    </div>
+    <div class="card" style="padding:14px 17px 16px; margin-top:12px;">
+      <div style="display:flex; align-items:center; gap:10px;"><span class="tag sf">硅基流动</span><span class="small">官网、Cloud、认证和文档之间有多处跳转；这里记录的是公开页面的体验观察。</span></div>
+      <div class="journey">
+        <div class="journey-step"><b>1. 理解</b><span>新品 + 产品矩阵</span><span class="domain">siliconflow.cn</span></div>
+        <div class="journey-step"><b>2. 选模型</b><span>模型、类型和场景入口</span><span class="domain">/models</span></div>
+        <div class="journey-step risk"><b>3. Playground</b><span>在线体验</span><span class="domain">cloud.*</span></div>
+        <div class="journey-step risk"><b>4. 获取 Key</b><span>Cloud 控制台创建 API Key</span><span class="domain">cloud.* / account.*</span></div>
+        <div class="journey-step risk"><b>5. 读 Quickstart</b><span>部分语言模型支持 OpenAI 库调用</span><span class="domain">docs.*</span></div>
+        <div class="journey-step"><b>6. 首次请求</b><span>填写 model 发起调用</span><span class="domain">API</span></div>
+      </div>
+    </div>
+    <div class="grid-4" style="margin-top:14px;">
+      <figure class="shot" style="height:140px; margin:0;"><img src="./assets/ai-platform-report/or-pricing.png" alt="OpenRouter Pricing" /><figcaption class="shot-label">OR · PRICING</figcaption></figure>
+      <figure class="shot" style="height:140px; margin:0;"><img src="./assets/ai-platform-report/or-docs.png" alt="OpenRouter Quickstart" /><figcaption class="shot-label">OR · QUICKSTART</figcaption></figure>
+      <figure class="shot" style="height:140px; margin:0;"><img src="./assets/ai-platform-report/sf-pricing.png" alt="硅基流动价格中心" /><figcaption class="shot-label">SF · 价格中心</figcaption></figure>
+      <figure class="shot" style="height:140px; margin:0;"><img src="./assets/ai-platform-report/sf-docs.png" alt="硅基流动 Quickstart" /><figcaption class="shot-label">SF · 快速上手</figcaption></figure>
+    </div>
+    <div class="source">路径依据公开页面推演，未创建账号或产生调用。来源：<a href="https://openrouter.ai/docs/quickstart">OpenRouter Quickstart</a>；<a href="https://docs.siliconflow.cn/docs/userguide/quickstart">硅基流动快速上手</a>。</div>
+    <div class="page-number">06 / 09</div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">06 · Content & Localization</div>
+    <h2>内容编辑的价值：把复杂能力翻译成<span class="mark">下一步行动</span></h2>
+    <div class="grid-2" style="grid-template-columns: 1.1fr .9fr; gap:22px;">
+      <div>
+        <div class="funnel">
+          <div class="stage">用户阶段</div><div class="stage"><span class="accent-or">OpenRouter</span></div><div class="stage"><span class="accent-sf">硅基流动</span></div>
+          <div class="stage">认知</div><div class="or-col">短价值主张、规模数据、Featured Apps、博客</div><div class="sf-col">产品发布、产品矩阵、平台优势、行业方案</div>
+          <div class="stage">评估</div><div class="or-col">Discover、Models、Rankings、Benchmarks、Providers</div><div class="sf-col">模型中心、价格中心、产品详情、典型客户</div>
+          <div class="stage">开始使用</div><div class="or-col">API / Client SDK / Agent SDK 分路、代码、迁移说明</div><div class="sf-col">Playground、API Key、OpenAI SDK 示例、API 手册</div>
+          <div class="stage">信任 / 留存</div><div class="or-col">Trust Center、Status、Data、Blog、社区</div><div class="sf-col">性能与安全能力、合作伙伴、公众号、交流群</div>
+        </div>
+        <div class="card" style="margin-top:14px; padding:15px 17px;">
+          <h3>核心差异</h3>
+          <p class="small" style="margin:0;">OpenRouter 的内容和动态产品数据结合更紧，持续回答“选谁、为什么、现在表现怎样”；硅基流动更完整地回答“我们能提供什么、如何稳定交付”。</p>
+        </div>
+      </div>
+      <div>
+        <article class="quote-card">
+          <span class="tag" style="border:0; margin-bottom:11px; color:var(--ink);">英文首页示例 · 非官方改稿</span>
+          <div class="quote">One API.<br />Production-ready AI models<br />at any scale.</div>
+          <div class="explain">Compare quality, latency and cost — then ship with an OpenAI-compatible API.</div>
+        </article>
+        <div class="grid-3" style="margin-top:14px; gap:10px;">
+          <div class="card" style="padding:13px;"><b style="font-size:13px;">不直译</b><p class="caption" style="margin:5px 0 0;">从用户真正要完成的事出发，重写价值主张。</p></div>
+          <div class="card" style="padding:13px;"><b style="font-size:13px;">可验证</b><p class="caption" style="margin:5px 0 0;">每个卖点连接价格、状态、基准或代码证据。</p></div>
+          <div class="card" style="padding:13px;"><b style="font-size:13px;">可维护</b><p class="caption" style="margin:5px 0 0;">建立术语、模型页模板和更新责任机制。</p></div>
+        </div>
+        <div class="card" style="margin-top:14px; padding:14px 17px;">
+          <h3>出海内容的基本路径</h3>
+          <p class="small" style="margin:0;">搜索场景页 → 可比较的模型卡 → 本地化价格 / 合规说明 → 可复制代码 → 注册或试用。内容不只负责带人进来，也要帮用户选模型并开始使用。</p>
+        </div>
+      </div>
+    </div>
+    <div class="source">内容盘点基于两家官网、模型中心、定价、文档、榜单及公开信任入口，访问日期 2026-09-03。</div>
+    <div class="page-number">07 / 09</div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">07 · Directional Scorecard</div>
+    <h2>从公开官网看：一个更像选型工具，一个更强调企业能力</h2>
+    <div class="grid-2" style="grid-template-columns: .95fr 1.05fr; gap:26px;">
+      <div class="card" style="padding:18px 20px;">
+        <h3>公开页面体验评分 / 10（研究判断）</h3>
+        <div style="margin-top:16px;">
+          <div class="score-line"><span class="label">设计与品牌 · 25%</span><div class="bar or"><span style="width:90%;"></span></div><b>9.0</b></div>
+          <div class="score-line"><span class="label">功能与任务 · 35%</span><div class="bar or"><span style="width:93%;"></span></div><b>9.3</b></div>
+          <div class="score-line"><span class="label">内容与本地化 · 25%</span><div class="bar or"><span style="width:92%;"></span></div><b>9.2</b></div>
+          <div class="score-line"><span class="label">转化与信任 · 15%</span><div class="bar or"><span style="width:89%;"></span></div><b>8.9</b></div>
+          <div style="height:1px; background:var(--line); margin:16px 0;"></div>
+          <div class="score-line"><span class="label">设计与品牌 · 25%</span><div class="bar sf"><span style="width:83%;"></span></div><b>8.3</b></div>
+          <div class="score-line"><span class="label">功能与任务 · 35%</span><div class="bar sf"><span style="width:84%;"></span></div><b>8.4</b></div>
+          <div class="score-line"><span class="label">内容与本地化 · 25%</span><div class="bar sf"><span style="width:78%;"></span></div><b>7.8</b></div>
+          <div class="score-line"><span class="label">转化与信任 · 15%</span><div class="bar sf"><span style="width:89%;"></span></div><b>8.9</b></div>
+        </div>
+        <div class="grid-2" style="margin-top:16px; gap:12px;">
+          <div class="card or-card" style="padding:12px 14px;"><span class="small">OpenRouter 加权</span><strong style="font-size:31px; display:block; color:var(--violet);">9.1</strong></div>
+          <div class="card sf-card" style="padding:12px 14px;"><span class="small">硅基流动加权</span><strong style="font-size:31px; display:block; color:var(--blue);">8.3</strong></div>
+        </div>
+      </div>
+      <div>
+        <table class="score-table card" style="display:table;">
+          <thead><tr><th></th><th>最强资产</th><th>主要风险</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag or">OpenRouter</span></td><td>动态数据帮助发现和比较</td><td>入口多，首次用户需要花时间理解</td></tr>
+            <tr><td></td><td>卖点直接落到模型、价格、榜单和代码</td><td>信息多时，需要更清楚的解释</td></tr>
+            <tr><td></td><td>统一 API 与文档让第一次调用路径更短</td><td>不同页面的视觉风格会变化</td></tr>
+            <tr><td><span class="tag sf">硅基流动</span></td><td>性能、成本、安全和部署信息完整</td><td>首屏长期价值容易被新品信息覆盖</td></tr>
+            <tr><td></td><td>场景入口降低理解门槛</td><td>跨子域跳转让任务更容易中断</td></tr>
+            <tr><td></td><td>企业产品矩阵和行业覆盖清晰</td><td>公开模型中心不突出独立榜单和基准入口</td></tr>
+          </tbody>
+        </table>
+        <div class="quote-card" style="margin-top:16px;">
+          <div class="quote" style="font-size:20px;">这不是产品性能排名，而是对“公开官网是否帮助用户完成任务”的研究判断。</div>
+          <div class="explain">范围：桌面端公开页面；不含注册后控制台、真实支付、API 可用性压测或企业合同验证。</div>
+        </div>
+      </div>
+    </div>
+    <div class="source">评分方法：设计与品牌 25% + 功能与任务效率 35% + 内容与本地化 25% + 转化与信任 15%；基于本报告公开页面检查表。</div>
+    <div class="page-number">08 / 09</div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">08 · Recommendation</div>
+    <h2>对 AI 出海聚合平台：先让用户更快开始，再用内容带来更多人</h2>
+    <div class="grid-2" style="grid-template-columns: 1.18fr .82fr; gap:26px;">
+      <div class="card" style="padding:12px 18px;">
+        <div class="priority" style="font-weight:800; color:var(--muted);"><span></span><span>优先动作</span><span>建议</span><span>验证指标</span></div>
+        <div class="priority"><span class="p">P0</span><b>重写首屏价值主张</b><span>固定“是什么/给谁/为何更好”，保留模型探索与获取 Key 双 CTA。</span><span>CTA 点击率、Key 创建启动率</span></div>
+        <div class="priority"><span class="p">P0</span><b>统一模型决策模板</b><span>价格、质量、速度、场景、隐私、示例代码与替代模型同页呈现。</span><span>模型页→试用/注册转化</span></div>
+        <div class="priority"><span class="p">P0</span><b>打通官网—控制台—文档</b><span>统一导航、登录状态、术语和返回路径；让示例代码自动带入模型标识。</span><span>首次调用完成率与耗时</span></div>
+        <div class="priority"><span class="p">P1</span><b>建设编辑化数据产品</b><span>推出“最佳价值/最快/按场景推荐”及透明口径，持续形成搜索入口。</span><span>非品牌自然流量、辅助注册</span></div>
+        <div class="priority"><span class="p">P1</span><b>按地区补齐信任信息</b><span>按地区呈现支付、隐私、数据处理、SLA、支持时区与客户案例。</span><span>不同地区的注册率、企业线索率</span></div>
+      </div>
+      <div>
+        <div class="quote-card" style="padding:19px 21px;">
+          <div class="quote">内容编辑不是在填页面，<br />而是在把模型能力转译成<br /><span style="color:oklch(81% .12 89)">用户可做出的下一步。</span></div>
+        </div>
+        <div class="timeline">
+          <div class="phase"><b>0–30 天</b><span>内容盘点<br />用户任务测试<br />术语与竞品基线</span></div>
+          <div class="phase" style="border-color:var(--violet);"><b>31–60 天</b><span>重写核心页面<br />统一模型页模板<br />补齐第一次调用时卡住的地方</span></div>
+          <div class="phase" style="border-color:var(--blue);"><b>61–90 天</b><span>上线场景 / 对比内容<br />完善海外搜索内容<br />建立数据复盘机制</span></div>
+        </div>
+        <div class="card" style="margin-top:18px; padding:14px 16px;">
+          <h3>最终判断</h3>
+          <p class="small" style="margin:0;">值得学习的不是 OpenRouter 的紫色，也不是硅基流动的渐变，而是两种能力：一端把复杂选择讲清楚，另一端把企业交付的证据讲完整。出海官网需要把两者合并。</p>
+        </div>
+      </div>
+    </div>
+    <div class="source">研究对象与公开来源：<a href="https://openrouter.ai/">OpenRouter</a>、<a href="https://openrouter.ai/docs/guides/overview/models">Models</a>、<a href="https://openrouter.ai/docs/guides/routing/provider-selection">Routing</a>、<a href="https://openrouter.ai/pricing">Pricing</a>、<a href="https://openrouter.ai/docs/quickstart">Docs</a>；<a href="https://www.siliconflow.cn/">硅基流动</a>、<a href="https://docs.siliconflow.cn/docs/userguide/introduction">平台介绍</a>、<a href="https://www.siliconflow.cn/models">模型中心</a>、<a href="https://www.siliconflow.cn/pricing">价格</a>、<a href="https://docs.siliconflow.cn/docs/userguide/quickstart">文档</a>。访问日期 2026-09-03。</div>
+    <div class="page-number">09 / 09</div>
+  </section>
+
+  <script>
+    (() => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const pages = [...document.querySelectorAll(".page")];
+      if (!pages.length || !("IntersectionObserver" in window)) return;
+      document.documentElement.classList.add("report-motion");
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      }, { rootMargin: "0px 0px -5%", threshold: 0.08 });
+      pages.forEach((page) => observer.observe(page));
+    })();
+  </script>
+</body>
+</html>

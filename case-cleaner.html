@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="手机清理工具与 QuickDoc PDF 阅读工具的界面改版。对照改版前后的设计稿，查看如何用 Codex 批量调整，再在 Pixso 中逐页复核。">
+  <title>Android 工具应用｜高启立 · AI 产品作品集</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./responsive.css">
+  <link rel="stylesheet" href="./product.css">
+  <link rel="stylesheet" href="./study.css">
+  <link rel="stylesheet" href="./android.css">
+  <link rel="stylesheet" href="./case-story.css">
+  <script defer src="./script.js"></script>
+  <script defer src="./study.js"></script>
+  <script defer src="./android.js"></script>
+  <script src="./project-viewer.js"></script>
+</head>
+<body class="case-page study cleaner">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <nav class="nav-pill" aria-label="主要导航">
+    <a href="./index.html">首页</a>
+    <a href="./index.html#work" aria-current="location">项目</a>
+    <a href="./index.html#archive">项目资料</a>
+  </nav>
+  <main id="main" class="wrap">
+    <header class="story-cover">
+      <div class="story-line"><span>PROJECT　03　/　04</span><span>应用内广告变现（IAA）</span></div>
+      <div class="story-caption">
+        <h1>Android 工具应用</h1>
+        <p class="story-tag">让人一眼看出下一步能点哪里</p>
+        <p class="story-detail">「扫描中」像个按钮，检查入口却不显眼。我参与手机清理与 QuickDoc 改版，用 Codex 批量改稿，再到 Pixso 逐页复核。</p>
+        <dl class="story-stats">
+          <div><dt>3 套</dt><dd>手机清理设计稿已交付</dd></div>
+          <div><dt>5 步</dt><dd>QuickDoc 合并流程演示</dd></div>
+        </dl>
+        <a class="story-start" href="#cleaner">对照改版前后<span aria-hidden="true">↓</span></a>
+      </div>
+      <a class="story-art" href="#cleaner" tabindex="-1" aria-label="对照改版前后">
+        <div class="story-phones">
+          <img src="./assets/android/pdf-reader.png" width="412" height="917" alt="QuickDoc 阅读器">
+          <img src="./assets/android/pdf-done.png" width="412" height="917" alt="PDF 合并完成">
+          <img src="./assets/android/clean-finished.png" width="412" height="917" alt="一键清理完成页与下一步检查入口" fetchpriority="high">
+        </div>
+        <i class="story-glint" aria-hidden="true"></i>
+      </a>
+    </header>
+    <nav class="subnav" aria-label="本页内容">
+          <a href="#cleaner">手机清理 ↓</a>
+          <a href="#quickdoc">QuickDoc ↓</a>
+          <a href="#review">复盘 ↓</a>
+        </nav>
+
+    <section class="feature clean-lab" id="cleaner" aria-labelledby="compare-title">
+      <div class="lab-copy">
+        <p class="eyeline">03 A　 /　 手机清理 · 设计稿对照</p>
+        <h2 id="compare-title">哪里能点，<br>下一步点哪里？</h2>
+        <div class="switches" data-clean role="group" aria-label="切换前后稿">
+          <button aria-pressed="true">清理完成</button><button>正在扫描</button><button>设备详情</button>
+        </div>
+        <div aria-live="polite">
+          <h3 id="change">突出下一次检查</h3>
+          <p id="change-copy">相似照片清理完成后，上方数字已经说明释放了多少空间。下方的安装包检查才是下一步操作，我把 Check 从描边改成实心。</p>
+        </div>
+        <p class="annotation" id="observe">后续可以观察有多少用户点击入口后完成下一次检查，同时留意误点后立刻返回的情况。</p>
+      </div>
+      <div class="devices">
+        <figure><figcaption>调整前</figcaption><button class="screen" aria-label="放大查看调整前的设计稿"><img id="before" src="./assets/product/done-before.png" alt="清理完成页调整前"></button></figure>
+        <figure><figcaption>调整后</figcaption><button class="screen" aria-label="放大查看调整后的设计稿"><img id="after" src="./assets/product/done-after.png" alt="清理完成页调整后"></button></figure>
+      </div>
+    </section>
+    <p class="note">这三组对照取自同一套方案，点图可以放大。我共交付 3 套手机清理设计稿，团队计划沿用已有代码测试不同方案。</p>
+
+    <section class="spread with-art" aria-labelledby="rule-title">
+      <div class="prose">
+        <p class="eyeline">03 B　 /　 手机清理 · 按钮层级</p>
+        <h2 id="rule-title">同样有三个 Check，<br>为什么这里只突出一个？</h2>
+        <p>设备详情页里，用户可能想查电池，也可能想看存储。三个入口同级，我统一了按钮的样式。</p>
+        <p>一键清理完成后，页面要推荐下一项操作。这张稿里，我只把首项「大文件」的 Check 做成深紫色实心按钮，保留照片管理和通知清理两个浅色入口。</p>
+      </div>
+      <div class="devices detail-art">
+        <figure>
+          <button class="screen" aria-label="放大查看一键清理完成页全图">
+            <img src="./assets/android/clean-finished.png" alt="一键清理完成后，三个检查入口中只有大文件的 Check 使用深紫色底" width="412" height="917" loading="lazy">
+          </button>
+          <figcaption>一键清理完成页 · 局部　/　点击查看全图</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="feature merge-lab" id="quickdoc" aria-labelledby="merge-title">
+      <div class="lab-copy">
+        <p class="eyeline">03 C　 /　 QuickDoc · 合并 PDF</p>
+        <h2 id="merge-title">只选了 1 份 PDF，<br>为什么不能合并？</h2>
+        <p>合并至少要选两份文件。我逐页核对已选份数、提示和按钮状态是否一致。</p>
+        <div class="merge-steps" role="group" aria-label="切换合并 PDF 的设计稿" data-merge>
+          <button aria-pressed="true" aria-controls="pdf-select"><span>01</span>选 1 份<small>按钮置灰，提示还需再选 1 份。</small></button>
+          <button aria-pressed="false" aria-controls="pdf-ready"><span>02</span>选 3 份<small>按钮可点，标明 3 份文件共 22 页。</small></button>
+          <button aria-pressed="false" aria-controls="pdf-order"><span>03</span>排序<small>可拖动排序，修改输出文件名。</small></button>
+          <button aria-pressed="false" aria-controls="pdf-progress"><span>04</span>合并中<small>显示合并进度，保留取消入口。</small></button>
+          <button aria-pressed="false" aria-controls="pdf-done"><span>05</span>完成<small>显示新文件，可查看、分享或压缩。</small></button>
+        </div>
+        <p class="step-note" role="status"></p>
+      </div>
+      <div class="devices merge-art">
+        <figure id="pdf-select">
+          <button class="screen" aria-label="放大查看只选中一份文件的界面">
+            <img src="./assets/android/pdf-select.png" alt="只选中一份 PDF，顶部提示和底部灰色按钮都说明还差一份" width="412" height="917" loading="lazy">
+          </button>
+        </figure>
+        <figure id="pdf-ready" hidden>
+          <button class="screen" aria-label="放大查看已选中三份文件的界面">
+            <img src="./assets/android/pdf-ready.png" alt="已选中三份 PDF，底部按钮显示文件数量和总页数" width="412" height="917">
+          </button>
+        </figure>
+        <figure id="pdf-order" hidden>
+          <button class="screen" aria-label="放大查看文件排序界面">
+            <img src="./assets/android/pdf-order.png" alt="合并前的文件顺序、拖动手柄和输出文件名编辑入口" width="412" height="917">
+          </button>
+        </figure>
+        <figure id="pdf-progress" hidden>
+          <button class="screen" aria-label="放大查看合并进度界面">
+            <img src="./assets/android/pdf-progress.png" alt="合并进度为 62%，下方显示页数、输出文件名和取消入口" width="412" height="917">
+          </button>
+        </figure>
+        <figure id="pdf-done" hidden>
+          <button class="screen" aria-label="放大查看合并完成页">
+            <img src="./assets/android/pdf-done.png" alt="三份 PDF 合并为一份 22 页的文档，可查看、分享、压缩、编辑或打印" width="412" height="917">
+          </button>
+        </figure>
+      </div>
+    </section>
+    <p class="note">点选上方步骤，查看合并流程各阶段的高保真稿。</p>
+
+    <section class="spread with-art" aria-labelledby="reader-title">
+      <div class="prose">
+        <p class="eyeline">03 D　 /　 QuickDoc · PDF 阅读</p>
+        <h2 id="reader-title">现在读到哪页，<br>接下来要跳到哪页？</h2>
+        <p>以合并前的第一份文件为例。阅读页显示当前在第 1 页，全文共 12 页。打开跳页面板后，输入框和滑杆显示目标页，确认按钮也写明「跳到第 8 页」。</p>
+        <p>复核这两张稿时，关键是分清当前页和目标页。用户确认前，背景里保留原来的阅读位置。</p>
+      </div>
+      <div class="devices reader-art">
+        <figure>
+          <figcaption>阅读正文</figcaption>
+          <button class="screen" aria-label="放大查看 PDF 阅读页">
+            <img src="./assets/android/pdf-reader.png" alt="PDF 阅读器展示项目提案正文，底部标记第 1 页，共 12 页" width="412" height="917" loading="lazy">
+          </button>
+        </figure>
+        <figure>
+          <figcaption>指定页码</figcaption>
+          <button class="screen" aria-label="放大查看 PDF 跳页面板">
+            <img src="./assets/android/pdf-jump.png" alt="在原文上方打开跳页面板，输入框和确认按钮都显示目标页码 8" width="412" height="917" loading="lazy">
+          </button>
+        </figure>
+      </div>
+    </section>
+    <section class="spread" id="review" aria-labelledby="review-title">
+      <div><p class="eyeline">03 E　 /　 复盘</p><h2 id="review-title">批量改稿后，<br>怎样判断引导有效？</h2></div>
+      <div class="prose">
+        <p>我把原界面的元素分成三类。按钮告诉用户可以做什么，数据说明发生了什么，状态文字解释现在要做什么。我把样式规则交给 Codex 批量执行，再到 Pixso 里逐页核对按钮层级、圆角和阴影，确认原有的信息与功能入口都还在。</p>
+        <p>我会用两个任务验证设计。请新用户在一次清理后继续检查安装包，观察他们首先点哪里。再请用户合并两份 PDF，观察只选了一份时，他们能否找到添加下一份文件的入口。</p>
+      </div>
+    </section>
+    <div class="case-end">
+      <a href="./index.html#work">← 全部项目</a>
+      <a href="./case-wechat.html"><span>下一个项目</span>公众号图文生成工具 ↗</a>
+    </div>
+  </main>
+  <footer class="site-end wrap"><a href="./index.html#home">高启立　/　作品集</a><a href="#main">回到顶部 ↑</a></footer>
+  <dialog id="zoom" aria-label="放大设计稿">
+    <div class="zoom-tools">
+      <span id="zoom-index" role="status"></span>
+      <button aria-label="关闭放大图">关闭 ×</button>
+      <button id="previous" aria-label="上一张设计稿">←</button>
+      <button id="next" aria-label="下一张设计稿">→</button>
+      <button id="zoom-size" aria-controls="zoom-stage">放大</button>
+    </div>
+    <div id="zoom-stage" tabindex="0" role="region" aria-label="设计稿预览">
+      <img src="./assets/product/done-before.png" alt="放大设计稿">
+    </div>
+  </dialog>
+</body>
+</html>

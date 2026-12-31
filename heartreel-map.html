@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HeartReel 短剧页面地图｜高启立</title>
+  <meta name="description" content="从首页找剧、播放选集到金币解锁与订单，按用户任务浏览 HeartReel 的页面、弹层和异常状态。">
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./heartreel-map.css">
+  <script defer src="./heartreel-map.js"></script>
+  <script src="./project-viewer.js"></script>
+</head>
+<body>
+  <main>
+    <nav aria-label="项目导航">
+      <a href="./case-heartreel.html#map">← 返回短剧项目</a>
+      <a href="./index.html">高启立　 /　 作品集</a>
+    </nav>
+    <header>
+      <h1>HeartReel <span>页面地图</span></h1>
+      <div class="refs">
+        <a href="./heartreel-plan.html">早期思维导图 ↗</a>
+        <a href="./heartreel-prd.html">PRD 节选 ↗</a>
+      </div>
+    </header>
+    <p class="lede">从找剧、选集到解锁下一集，哪些操作要单独做一页，哪些只需弹出面板？点选节点，查看对应的高保真稿。</p>
+    <div class="workspace" id="map">
+      <section class="tree" aria-label="功能分支与页面">
+        <div class="origin"><span>短剧 H5</span></div>
+        <div id="branches"></div>
+        <noscript>交互地图需要 JavaScript。也可以直接阅读上方的 PRD 节选。</noscript>
+      </section>
+      <section class="viewer" aria-label="选中的高保真稿">
+        <div class="topline">
+          <span id="where"></span>
+          <div><button id="prev" aria-label="上一张设计稿">←</button><button id="next" aria-label="下一张设计稿">→</button></div>
+        </div>
+        <button id="zoom" aria-label="放大当前设计稿">
+          <img width="390" height="844" src="./assets/heartreel/008.png" id="art" alt="首页探索"><span>放大 ↗</span>
+        </button>
+        <div class="reading" aria-live="polite" aria-atomic="true">
+          <h2 id="title"></h2>
+          <p id="why"></p>
+        </div>
+      </section>
+    </div>
+    <section class="bottom" aria-label="地图说明">
+      <p>项目从 Aftercut 更名为 HeartReel。复盘时，我将后期的 54 张设计稿按 8 个模块整理，其中也包括弹层和页面状态。</p>
+      <a href="./case-heartreel.html#play">试试选集与解锁 ↗</a>
+    </section>
+  </main>
+  <dialog aria-labelledby="large-title">
+    <div class="bar"><span id="large-title"></span><button id="close" aria-label="关闭大图" autofocus>关闭 ×</button></div>
+    <div class="scroller"><img id="large" alt=""></div>
+  </dialog>
+</body>
+</html>

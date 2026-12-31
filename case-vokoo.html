@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="我协助产品经理交付了 10 个模型页。试用时，我发现生图页沿用了视频页的布局。视频能直接展示动作，单看一张图却很难猜到要用什么提示词。">
+  <title>VOKOO｜高启立 · AI 产品作品集</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./responsive.css">
+  <link rel="stylesheet" href="./product.css">
+  <link rel="stylesheet" href="./study.css">
+  <link rel="stylesheet" href="./case-story.css">
+  <script defer src="./script.js"></script>
+  <script defer src="./study.js"></script>
+  <script src="./project-viewer.js"></script>
+</head>
+<body class="case-page study vokoo">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <nav class="nav-pill" aria-label="主要导航">
+    <a href="./index.html">首页</a>
+    <a href="./index.html#work" aria-current="location">项目</a>
+    <a href="./index.html#archive">项目资料</a>
+  </nav>
+  <main id="main" class="wrap">
+    <header class="story-cover">
+      <div class="story-line"><span>PROJECT　01　/　04</span><span>海外 AI 创作平台</span></div>
+      <div class="story-caption">
+        <h1>VOKOO</h1>
+        <p class="story-tag">让示例图带出第一句提示词</p>
+        <p class="story-detail">我发现生图页沿用了视频页的布局。视频能直接展示动作，单看一张图却很难猜出提示词。我提出让用户点图填入提示词，再按需改写。</p>
+        <dl class="story-stats">
+          <div><dt>10 个</dt><dd>协助交付的模型页</dd></div>
+          <div><dt>5 个</dt><dd>上线图文联动的生图页</dd></div>
+        </dl>
+        <a class="story-start" href="#design">试试点图填词<span aria-hidden="true">↓</span></a>
+      </div>
+      <a class="story-art" href="#design" tabindex="-1" aria-label="试试点图填词">
+        <div class="story-web">
+          <img src="./assets/product/glass.png" width="1536" height="1024" alt="点击玻璃杯场景，体验提示词联动" fetchpriority="high">
+          <span><i></i> A faceted crystal tumbler on a mossy stone in a garden.<b aria-hidden="true">↑</b></span>
+        </div>
+        <i class="story-glint" aria-hidden="true"></i>
+      </a>
+    </header>
+    <nav class="doc-links" id="docs" aria-label="项目文档">
+      <a href="./vokoo-map.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9v6m0-3h8m0-6v12m0-12h3m-3 12h3"/><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/></svg><span><strong>页面与功能导图</strong><small>7 个分支，按创作任务查找功能</small></span><i aria-hidden="true">↗</i></a>
+      <a href="./vokoo-prd.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg><span><strong>PRD 节选</strong><small>从选择案例到拿到第一张图</small></span><i aria-hidden="true">↗</i></a>
+    </nav>
+
+    <nav class="subnav vk-nav" aria-label="本页内容"><a href="#design">模型页设计 ↓</a><a href="#qa">页面验收 ↓</a><a href="#seo">官网 SEO ↓</a><a href="#tool">视频拆解 ↓</a><a href="#ads">投放素材 ↓</a></nav>
+    <section id="design" class="feature prompt-lab" aria-labelledby="prompt-heading">
+      <div class="lab-copy">
+        <p class="eyeline">01 A　 /　 生图引导 · 交互复现</p>
+        <h2 id="prompt-heading">从喜欢的图开始写</h2>
+        <p>我建议把输入框放左边、生成案例放右边。点一下杯子，提示词就会填进来。改改光线和材质，看看你会怎么写。</p>
+        <div class="switches" data-cues role="group" aria-label="切换示例">
+          <button>窗边</button><button aria-pressed="true">花园</button><button>日落</button>
+        </div>
+        <label class="sr-only" for="prompt">编辑英文提示词</label>
+        <textarea lang="en" id="prompt" spellcheck="false" rows="4">A faceted crystal tumbler on a mossy stone in a garden. Frame it with white blossoms, morning backlight and soft green bokeh.</textarea>
+        <div class="tools"><button class="link" id="reset">恢复示例</button><span role="status" id="prompt-state"></span></div>
+      </div>
+      <div class="examples">
+        <img width="1536" height="1024" src="./assets/product/glass.png" alt="左侧窗光、中间花园和右侧日落三组玻璃杯案例">
+        <div class="glass-hits" role="group" aria-label="点击杯子切换示例">
+          <button aria-label="使用窗边示例"></button><button aria-label="使用花园示例"></button><button aria-label="使用日落示例"></button>
+        </div>
+      </div>
+    </section>
+    <p class="note">我跟进这套交互在 5 个生图模型页上线。这里复现了填词与编辑，切换场景会保留修改。</p>
+    <div class="web-pair">
+      <a data-web href="./assets/product/kling-web.png">
+        <img src="./assets/product/kling-web.png" loading="lazy" width="1920" height="8777" alt="Kling 3.0 视频模型官网长页设计稿">
+        <span>视频模型　/　Kling 3.0　·　查看长页 ↗</span>
+      </a>
+      <a data-web href="./assets/product/seedream-web.png">
+        <img src="./assets/product/seedream-web.png" loading="lazy" width="1920" height="1080" alt="Seedream 5.0 左侧输入、右侧案例的生图页面设计稿">
+        <span>生图模型　/　Seedream 5.0　·　查看原稿 ↗</span>
+      </a>
+    </div>
+
+    <section class="spread" id="qa" aria-labelledby="qa-heading">
+      <div><p class="eyeline">01 B　 /　 页面验收</p><h2 id="qa-heading">作品区一片空白，<br>我先查了后台记录</h2></div>
+      <div class="prose">
+        <p>我协助验收官网的 <strong>10 个模型页</strong>，有两页没显示示例作品。查过后台，一页还没录入作品，另一页抽查到一条只有封面、缺少链接的记录。</p>
+        <div class="switches" role="group" aria-label="切换验收情形" data-qa>
+          <button>还没录入作品</button><button aria-pressed="true">有封面，缺链接</button>
+        </div>
+        <div class="sample" aria-live="polite"><span>排查步骤</span><h3 id="qa-title">补齐链接，再看作品能否显示</h3><p id="qa-detail">给这条记录补上作品链接，保存后刷新官网。如果作品区仍然空白，再请研发检查页面能否读到这条记录，以及哪些作品会被过滤掉。</p></div>
+        <p>我整理了首屏、作品区等位置的 <strong>14 项问题与设计差异</strong>，和研发核对修改方案，跟进修复并在官网复查。</p>
+      </div>
+    </section>
+    <section class="spread" id="seo" aria-labelledby="seo-heading">
+      <div><p class="eyeline">01 C　 /　 官网 SEO</p><h2 id="seo-heading">按搜索意图，<br>给不同页面分配关键词</h2></div>
+      <div class="prose">
+        <p>新官网希望通过英文搜索吸引海外用户。我在给文案补关键词时，发现几个工具页反复使用同一个主关键词，容易让这些页面争夺同一批搜索流量。</p>
+        <p>我按用户想解决的问题来分配关键词。比如，照片太小，铺不满横幅，对应「图片放大」。尺寸够大，细节却模糊，对应「画质增强」。</p>
+        <div class="switches" data-seo role="group" aria-label="切换用户需求，查看关键词和 FAQ 示例"><button aria-pressed="true">图片尺寸太小</button><button>画质模糊</button></div>
+        <div class="sample" aria-live="polite"><span>FAQ 示例 · </span><span id="search-page">图片放大页</span><span> · </span><span lang="en" id="search-term">ai image upscaler</span><h3 id="search-title" lang="en">How can I make my photo big enough for a banner?</h3><p id="search-copy">先对照照片和横幅的像素宽度。比如原图宽 800 像素，横幅需要 1600 像素，就把照片等比放大到原来的 2 倍。</p></div>
+        <p>我分析了 <strong>4 款竞品的常见问题（FAQ）</strong>，用 Gemini 扩展候选词、用 Muse 辅助筛选，再结合搜索量、关键词难度和搜索意图，为每个主关键词指定一个最相关的页面。</p>
+        <p>产品经理采纳了我整理的<strong>关键词与页面对照表</strong>，团队据此更新了官网 FAQ。</p>
+      </div>
+    </section>
+    <section class="spread" id="tool">
+      <div><p class="eyeline">01 D　 /　 视频拆解与运营协作</p><h2>从一段参考片，<br>拆出一组提示词</h2>
+        <ol class="story-flow" aria-label="视频拆解步骤">
+          <li><small>输入</small>参考视频</li>
+          <li><small>分析</small>拆解镜头</li>
+          <li><small>输出</small>分镜提示词</li>
+        </ol>
+      </div>
+      <div class="prose">
+        <p>制作同类视频时，我先按镜头拆解参考片，把每个镜头里的画面变化整理成提示词，再用这些提示词制作素材。</p>
+        <details><summary>查看一条电商选题的提示词节选</summary>
+          <p>在另一次选题尝试中，我用 271 条已采集的竞品帖试做了 20 条选题。其中一条希望在同一个镜头里给精华瓶换布景。</p>
+          <blockquote lang="en">First 0–3s: soft white studio surface, locked camera, gentle left key light. Then 3–6s: the exact same bottle remains centered while only the background changes to deep green rain-streaked glass…</blockquote>
+          <p>复盘时，我会先核对瓶盖、瓶身和标签的位置，再看背景是否切换成功。</p>
+        </details>
+        <details><summary>面向中小商家，我提出了哪些获客方案？</summary>
+          <p>团队尝试向电商场景拓展。我围绕数字人展示和商品换装，提出定向邀请商家免费试用，以及通过官方账号私信发放兑换码两种方案。我向产品经理和负责人做了汇报，参与了部分 Instagram、TikTok 私信邀约。在海外社媒运营中，我主要负责制作素材，也协助管理账号、发布内容和分析增长来源。</p>
+        </details>
+      </div>
+    </section>
+    <section class="ads-shelf" id="ads" aria-labelledby="ads-heading">
+      <p class="eyeline">01 E　 /　 投放素材</p>
+      <h2 id="ads-heading">把片中的风景放进字标</h2>
+      <p>我为投放视频制作并提供画面素材，也设计了 Seedance 2.5 片头字标。比如红发女孩走过沙漠、海边和森林，我把砂岩、浪花和藤蔓分别放进字母的笔画里。</p>
+      <div class="ads-grid">
+        <a href="./vokoo-films.html#worlds"><img loading="lazy" width="1280" height="720" src="./assets/showreel/cover.jpg" alt="Seedance 2.5 字标中的沙漠、海浪和森林"><span>红发女孩　/　切换有无字标版本 ↗</span></a>
+        <a href="./vokoo-films.html#rose"><img loading="lazy" width="1280" height="720" src="./assets/showreel/13.jpg" alt="樱桃与玫瑰投放素材"><span>樱桃与玫瑰　/　烫金字标 ↗</span></a>
+        <a href="./vokoo-films.html#dance"><img loading="lazy" width="1280" height="720" src="./assets/showreel/14.jpg" alt="粉衣舞者的造型参考和画面"><span>舞者 MV　/　人物和分镜 ↗</span></a>
+      </div>
+      <p class="note">同事负责后期特效，运营团队主导投放。提示词按成片重新整理，画面中可读的原文另有标注。</p>
+      <a class="all-films" href="./vokoo-films.html">浏览 12 组样片与提示词 ↗</a>
+    </section>
+    <details id="video" class="web-example"><summary>官网验收补充　/　为什么版本对比区需要播放视频？</summary><div class="cinema">
+      <p class="eyeline">官网展示样例　 /　 同步播放为复盘演示</p>
+      <h2 id="video-title">静帧看不出动作差异</h2>
+      <p>我参考竞品的足球猫题材，给官网做了展示样例。版本对比区当时只能配置图片，我先用静帧占位，再提出让每个版本单独上传和播放视频的需求。同步播放下面三段样片，可以看到球飞入画面后，猫在什么时候做出反应。</p>
+      <div class="filmstrip">
+        <figure><video muted playsinline preload="metadata" poster="./assets/product/1-2.25.jpg" src="./assets/product/1.mp4" aria-label="Seedance 2.0 足球猫样片"></video>
+          <figcaption><strong>Seedance 2.0</strong><span>球挡住猫脸</span></figcaption></figure>
+        <figure><video muted playsinline preload="metadata" poster="./assets/product/2-2.25.jpg" src="./assets/product/2.mp4" aria-label="Seedance 2.0 Fast 足球猫样片"></video>
+          <figcaption><strong>Seedance 2.0 Fast</strong><span>猫还靠在椅背上</span></figcaption></figure>
+        <figure><video muted playsinline preload="metadata" poster="./assets/product/3-2.25.jpg" src="./assets/product/3.mp4" aria-label="Seedance 2.0 Mini 足球猫样片"></video>
+          <figcaption><strong>Seedance 2.0 Mini</strong><span>猫已向后仰倒</span></figcaption></figure>
+      </div>
+      <div class="transport">
+        <button id="play">同步播放</button>
+        <input id="time" aria-label="选取样片时间（秒）" type="range" min="0" max="8" step="0.01" value="2.25">
+        <output id="clock" for="time">2.25 / 8 s</output>
+      </div>
+      <div class="switches" role="group" aria-label="定格对比">
+        <button data-time="1.25">1.25 秒<span>入画</span></button>
+        <button data-time="2.25" aria-pressed="true">2.25 秒<span>反应</span></button>
+        <button data-time="7.5">7.50 秒<span>坐稳</span></button>
+      </div>
+      <p role="status" id="play-note" class="note">点击时间点，可以把三段样片停在同一时刻，比较猫的动作。</p>
+      <a class="under" href="./assets/product/versions-web.png" data-web>查看版本对比区原稿 ↗</a>
+      </div>
+    </details>
+
+    <dialog class="web-dialog" aria-label="官网设计稿大图">
+      <div><span id="web-title"></span><button id="web-size">原始尺寸</button><button id="web-close" autofocus>关闭 ×</button></div>
+      <div class="web-scroll"><img id="web-art" alt=""></div>
+    </dialog>
+    <div class="case-end">
+      <a href="./index.html#work">← 全部项目</a>
+      <a href="./case-heartreel.html"><span>下一个项目</span>HeartReel ↗</a>
+    </div>
+  </main>
+  <footer class="site-end wrap"><a href="./index.html#home">高启立　/　作品集</a><a href="#main">回到顶部 ↑</a></footer>
+</body>
+</html>

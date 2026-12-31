@@ -1,0 +1,125 @@
+html.project-viewer-open,
+html.project-viewer-open body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.project-viewer {
+  position: fixed;
+  inset: 0;
+  width: 87vw;
+  height: 95vh;
+  height: 95dvh;
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  color: #f5f5f7;
+  background: #121215;
+  box-shadow: 0 16px 70px #0009, 0 0 0 1px #ffffff1a;
+  font: 400 14px/1.4 var(--font-body, system-ui, sans-serif);
+  text-align: left;
+  letter-spacing: normal;
+}
+.project-viewer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+}
+.project-viewer::backdrop {
+  background: rgba(0, 0, 0, .78);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.project-viewer iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+}
+.project-viewer [hidden] {display: none}
+.pv-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px 8px 26px;
+  background: #121215;
+}
+#project-viewer-title {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.6;
+}
+#project-viewer-title strong {
+  font-weight: 600;
+  flex-shrink: 0;
+}
+#project-viewer-title span,
+#project-viewer-title strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#project-viewer-title span {color: #c3c3cb; font-size: 13px}
+#project-viewer-title span::before {content:'·'; margin-right: 10px}
+.pv-toolbar :is(a, button) {
+  appearance: none;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  margin: 0;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  background: transparent;
+  opacity: 1;
+  transition: background-color .16s ease;
+}
+.pv-toolbar .pv-back {margin-left: -12px}
+.pv-toolbar .pv-close {background: #323237}
+.pv-toolbar :is(a, button):hover {background: #48484f}
+.pv-toolbar :is(a, button):focus-visible {outline: 2px solid #fff; outline-offset: 2px}
+.pv-toolbar svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.pv-toolbar .pv-close svg {width: 21px; height: 21px}
+@media (max-width: 760px), (max-height: 500px) {
+  .project-viewer {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    border-radius: 0;
+  }
+  .pv-toolbar {
+    gap: 4px;
+    padding: calc(env(safe-area-inset-top) + 5px) max(env(safe-area-inset-right), 10px) 5px max(env(safe-area-inset-left), 16px);
+  }
+  .pv-toolbar :is(a, button) {width: 40px; height: 40px}
+  #project-viewer-title {flex-direction: column; gap: 1px; line-height: 1.35}
+  #project-viewer-title strong, #project-viewer-title span {max-width: 100%}
+  #project-viewer-title span {font-size: 11px}
+  #project-viewer-title span::before {display: none}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-viewer[open] {animation: pv-enter .2s ease-out}
+  @keyframes pv-enter {
+    from {opacity: 0; transform: translateY(8px)}
+    to {opacity: 1; transform: translateY(0)}
+  }
+}

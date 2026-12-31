@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VOKOO PRD 节选｜从案例图到第一张作品｜高启立</title>
+  <meta name="description" content="VOKOO 产品需求文档节选。我协助产品经理交付了 10 个模型页，提出让案例图与提示词联动，并跟进这项交互在 5 个生图模型页上线。">
+  <link rel="stylesheet" href="./prd.css">
+  <script defer src="./prd.js"></script>
+  <script src="./project-viewer.js"></script>
+</head>
+<body data-product="vokoo" id="top">
+  <a class="skip" href="#overview">跳至正文</a>
+  <header class="prd-header">
+    <a class="prd-home" href="./index.html">高启立 · 作品集</a>
+    <nav aria-label="项目导航"><a href="./case-vokoo.html#docs">返回项目</a><a href="./vokoo-map.html">功能导图 ↗</a></nav>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="kicker">产品需求文档节选　 /　 PRD　 v2.0</p>
+        <h1>VOKOO<span>从案例图到第一张作品</span></h1>
+        <p class="summary">我协助产品经理交付了 10 个模型页，提出让案例图与提示词联动，并跟进这项交互在 5 个生图模型页上线。</p>
+        <p class="meta">海外 AI 创作平台</p>
+      </div>
+      <a class="preview" href="./case-vokoo.html#design" aria-label="试试案例与提示词联动"><img src="./assets/product/glass.png" width="1536" height="1024" alt="同一类玻璃杯在窗边、花园与日落时分的三个创作案例"><span>创作案例　↗</span></a>
+    </div>
+    <div class="layout">
+      <nav class="prd-toc" aria-label="文档目录">
+        <p>章节目录</p>
+        <ol id="contents">
+          <li><a href="#overview">用户问题</a></li>
+          <li><a href="#scope">产品取舍</a></li>
+          <li><a href="#flow">关键流程</a></li>
+          <li><a href="#requirements">交互规则</a></li>
+          <li><a href="#acceptance">联测用例</a></li>
+          <li><a href="#metrics">效果验证</a></li>
+          <li><a href="#decisions">决策记录</a></li>
+        </ol>
+        <a class="peer" href="./heartreel-prd.html">HeartReel PRD ↗</a>
+      </nav>
+      <article>
+        <p class="source">复盘说明　以玻璃杯商品图为例。草稿恢复、提交规则、联测与指标为复盘建议。</p>
+        <section id="overview" aria-labelledby="overview-title">
+          <p class="label"><span>01</span> 用户问题</p>
+          <h2 id="overview-title">如何把晨光换成夕照？</h2>
+          <p>商家想保留玻璃杯的质感和花园里的白花，只把晨光换成夕照。看着成图，很难知道该改提示词里的哪几个词。</p>
+        </section>
+        <section id="scope" aria-labelledby="scope-title">
+          <p class="label"><span>02</span> 产品取舍</p>
+          <h2 id="scope-title">让案例成为可编辑的起点</h2>
+          <p>视频能直接展示动作，静态图很难解释写法。我建议在生图页复用首页的交互，点选案例就填入对应文字，用户只需改动想换的部分。</p>
+        </section>
+        <section id="flow" aria-labelledby="flow-title">
+          <p class="label"><span>03</span> 关键流程</p>
+          <h2 id="flow-title">把改过的提示词带到生成器</h2>
+          <p>用户选好模型，修改提示词后进入生成器。即使中途需要登录或加购点数，回来时也应保留修改，重新核算点数，并等用户确认后再生成。</p>
+        </section>
+        <section id="requirements" aria-labelledby="requirements-title">
+          <p class="label"><span>04</span> 交互规则</p>
+          <h2 id="requirements-title">切换案例，保留各自的修改</h2>
+          <p>把「花园」里的 <code lang="en">morning backlight</code> 改成 <code lang="en">warm sunset light</code>，切到「窗边」再回来，应保留夕照描述。重置花园案例前先确认，手写草稿保持原样。</p>
+            <div class="boards" aria-label="低保真原型节选">
+              <div class="board-nav"><span>低保真原型</span><div role="group" aria-label="切换原型"><button type="button" aria-pressed="true" aria-controls="board-1">选择案例</button><button type="button" aria-pressed="false" aria-controls="board-2">恢复修改</button></div></div>
+              <figure id="board-1">
+                <a class="art" href="./assets/prd/V03-01.svg" aria-label="放大选择案例线框图">
+                  <img width="1120" height="636" src="./assets/prd/V03-01.svg" alt="选择案例低保真原型" loading="lazy">
+                </a>
+                <figcaption><span>选中花园，左侧填入可编辑的英文提示词。</span><a href="./assets/prd/V03-01.svg" class="expand">放大查看 ↗</a></figcaption>
+              </figure>
+              <figure id="board-2">
+                <a class="art" href="./assets/prd/V03-02.svg" aria-label="放大恢复修改线框图">
+                  <img width="1120" height="636" src="./assets/prd/V03-02.svg" alt="恢复修改低保真原型" loading="lazy">
+                </a>
+                <figcaption><span>切换回来时保留夕照描述，重置只影响当前案例。</span><a href="./assets/prd/V03-02.svg" class="expand">放大查看 ↗</a></figcaption>
+              </figure>
+            </div>
+            <a class="demo-link" href="./case-vokoo.html#design">试试案例与提示词联动 ↗</a>
+        </section>
+        <section id="acceptance" aria-labelledby="acceptance-title">
+          <p class="label"><span>05</span> 联测用例</p>
+          <h2 id="acceptance-title">提交后断网，会多扣一次点数吗？</h2>
+          <dl class="test"><div><dt>操作</dt><dd>模拟服务端已受理、页面没收到回复。连续点击生成，再到历史记录查看。</dd></div><div><dt>预期</dt><dd>同一次请求只对应一个任务号，历史和画布状态一致，不重复扣点。</dd></div></dl>
+        </section>
+        <section id="metrics" aria-labelledby="metrics-title">
+          <p class="label"><span>06</span> 效果验证</p>
+          <h2 id="metrics-title">首访用户能否拿到作品？</h2>
+          <p>在相同模型、样图和价格下，对照组复制提示词，实验组点选案例填词。比较两组首访用户中，<strong>24 小时内提交新任务并成功打开作品</strong>的比例。从历史记录打开本次新作也算，示例和旧作不算。</p>
+        </section>
+        <section id="decisions" aria-labelledby="decisions-title">
+          <p class="label"><span>07</span> 决策记录</p>
+          <h2 id="decisions-title">视频时长到底按几秒算？</h2>
+          <p>一份视频编辑稿的设置面板显示 6 秒，摘要却是 4 秒。我建议让设置、摘要、报价和任务共用同一个时长。提交给模型的实际值仍需与研发核对。</p>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer>
+    <a href="./case-vokoo.html#docs">← 返回 VOKOO 项目</a>
+    <a href="./heartreel-prd.html">阅读 HeartReel PRD ↗</a>
+  </footer>
+  <dialog aria-labelledby="art-title">
+    <div class="dialog-bar"><strong id="art-title"></strong><button type="button" class="size">原始尺寸</button><button type="button" class="close" autofocus>关闭 ×</button></div>
+    <div class="pan"><img alt=""></div>
+  </dialog>
+</body>
+</html>
